@@ -1,0 +1,16 @@
+export type TabId =
+  | "strategic"
+  | "tactical"
+  | "operational"
+  | "store"
+  | "scheduling"
+  | "dispatch"
+  | "patrol"
+  | "personnel"
+  | "alarm"
+  | "attendance"
+  | "video"
+  | "data-assets"
+  | "passenger"
+  | "system-map"
+  | "station-archive";

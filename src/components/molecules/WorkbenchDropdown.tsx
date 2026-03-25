@@ -9,9 +9,8 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
 } from "../ui/dropdown-menu";
-import { Button } from "../ui/button";
-import { cn } from "../ui/utils";
-import { TabId } from "../organisms/PortalSidebar";
+import { NavButton } from "../atoms/NavButton";
+import { TabId } from "../../types";
 
 // Define module data based on OperationalDashboard
 const WORKBENCH_MODULES = [
@@ -124,21 +123,16 @@ export const WorkbenchDropdown = ({ currentTab, onTabChange }: WorkbenchDropdown
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button
-            variant="ghost"
-            size="sm"
-            className={cn(
-            "gap-2 text-muted-foreground hover:text-cyan-100 hover:bg-white/5 transition-all relative overflow-hidden group data-[state=open]:text-cyan-100 data-[state=open]:bg-white/5 outline-none",
-            isWorkbenchActive && "text-cyan-400 font-bold bg-cyan-950/40 border border-cyan-500/30 shadow-[inset_0_0_10px_rgba(6,182,212,0.2)]"
-            )}
+        <NavButton
+          active={isWorkbenchActive}
+          color="cyan"
+          icon={<FolderOpen size={16} />}
         >
-            {/* Hover glow effect */}
-            <div className="absolute inset-0 bg-cyan-400/0 group-hover:bg-cyan-400/5 transition-colors" />
-            
-            <FolderOpen size={16} />
+          <>
             警务工作台
-            <ChevronDown size={14} className="opacity-50 transition-transform duration-200 group-data-[state=open]:rotate-180" />
-        </Button>
+            <ChevronDown size={14} className="opacity-50 ml-1 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+          </>
+        </NavButton>
       </DropdownMenuTrigger>
       
       <DropdownMenuContent 

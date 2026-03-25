@@ -2,27 +2,24 @@ import React from 'react';
 import { Button } from '../ui/button';
 import { cn } from '../ui/utils';
 
-interface NavButtonProps {
+interface NavButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean;
-  children: React.ReactNode;
-  onClick?: () => void;
   icon?: React.ReactNode;
-  className?: string;
   variant?: "ghost" | "default" | "outline" | "secondary" | "link";
   size?: "default" | "sm" | "xs" | "lg" | "icon";
   color?: "cyan" | "purple" | "amber" | "red" | "blue";
 }
 
-export const NavButton = ({
+export const NavButton = React.forwardRef<HTMLButtonElement, NavButtonProps>(({
   active = false,
   children,
-  onClick,
   icon,
   className,
   variant = "ghost",
   size = "sm",
-  color = "cyan"
-}: NavButtonProps) => {
+  color = "cyan",
+  ...rest
+}, ref) => {
   const theme = {
     cyan: {
       text: "text-cyan-400",
@@ -83,9 +80,10 @@ export const NavButton = ({
 
   return (
     <Button
+      ref={ref}
       variant="ghost"
       size={size}
-      onClick={onClick}
+      {...rest}
       className={cn(
         "gap-2 transition-all relative overflow-hidden group border focus:ring-0",
         theme.border,
@@ -106,7 +104,7 @@ export const NavButton = ({
           : icon
         }
         <span className={cn(
-          "transition-all",
+          "transition-all flex items-center gap-1",
           active ? theme.textActive : cn(theme.text, theme.textHover),
           active && "font-bold tracking-wide"
         )}>
@@ -115,4 +113,6 @@ export const NavButton = ({
       </div>
     </Button>
   );
-};
+});
+
+NavButton.displayName = "NavButton";

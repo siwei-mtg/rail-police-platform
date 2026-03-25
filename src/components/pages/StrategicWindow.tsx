@@ -3,21 +3,19 @@ import { TechCard } from '../molecules/TechCard';
 import { TrafficMapGL, TrafficMapFilter, AccidentPoint } from '../organisms/TrafficMapGL';
 import { LeafletMetroMap } from '../organisms/LeafletMetroMap';
 import { AmbientGlow } from '../atoms/AmbientGlow';
-import { Activity, AlertTriangle, Sparkles, Video, RefreshCcw, X } from 'lucide-react';
+import { Activity, AlertTriangle } from 'lucide-react';
 import { TechKpiCard } from '../organisms/TechKpiCard';
 import { TechRankList } from '../molecules/TechRankList';
 import { TechRoseChart } from '../molecules/TechRoseChart';
 import { TechPictorialBar } from '../molecules/TechPictorialBar';
 import { TechBarChart } from '../molecules/TechBarChart';
-import { SurveillanceWall } from '../organisms/SurveillanceWall';
 import { TimePeriodSelector, TimePeriod } from '../molecules/TimePeriodSelector';
 import { getMockData } from '../utils/mockData';
 import { AccidentDetailDialog } from '../organisms/AccidentDetailDialog';
-import { AllCamerasModal } from '../organisms/AllCamerasModal';
-import { SmartSearchModal } from '../organisms/SmartSearchModal';
-import { NavButton } from '../atoms/NavButton';
+import { KeyAreaMonitor } from '../organisms/KeyAreaMonitor';
+import { TabId } from '../../types';
 
-export const StrategicWindow = () => {
+export const StrategicWindow = ({ onNavigate }: { onNavigate: (tab: TabId) => void }) => {
   // --- Tech Theme Colors ---
   const THEME = {
     primary: "#06b6d4", // Cyan 500
@@ -31,13 +29,6 @@ export const StrategicWindow = () => {
   const [mapFilter, setMapFilter] = useState<TrafficMapFilter | null>(null);
   const [selectedAccident, setSelectedAccident] = useState<AccidentPoint | null>(null);
   const [useLeaflet, setUseLeaflet] = useState(true); // 默认使用 Leaflet
-  const [isAllCamerasOpen, setIsAllCamerasOpen] = useState(false);
-
-  // Smart Search State
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [activeSearchQuery, setActiveSearchQuery] = useState<string>('');
-  const [filteredSurveillance, setFilteredSurveillance] = useState<any[] | null>(null);
-
   const dashboardData = useMemo(() => getMockData(timePeriod), [timePeriod]);
 
   // Calculate total accidents from typeData to ensure consistency across charts
@@ -74,22 +65,6 @@ export const StrategicWindow = () => {
         };
     }
   }, [timePeriod, dashboardData]);
-
-  const handleSmartSearch = (query: string) => {
-    // Randomly select 1-3 videos from the source data
-    const sourceData = dashboardData.surveillanceData;
-    const count = Math.floor(Math.random() * 3) + 1;
-    const shuffled = [...sourceData].sort(() => 0.5 - Math.random());
-    const selected = shuffled.slice(0, count);
-    
-    setFilteredSurveillance(selected);
-    setActiveSearchQuery(query);
-  };
-
-  const clearSmartSearch = () => {
-    setFilteredSurveillance(null);
-    setActiveSearchQuery('');
-  };
 
   return (
     <div className="relative w-full h-full bg-[#020617] overflow-hidden font-sans text-slate-200">
@@ -232,57 +207,12 @@ export const StrategicWindow = () => {
 
         {/* Right Column: Analysis Charts */}
         <div className="w-[280px] lg:w-[320px] h-full flex flex-col gap-3 shrink-0 pointer-events-auto overflow-hidden">
-          {/* 重点区域监控 */}
           <div className="flex-1 min-h-0">
-            <TechCard 
-              title="重点区域监控" 
-              className="h-full backdrop-blur-md bg-[hsl(var(--card))/95]"
-              action={
-                <div className="flex items-center gap-2">
-                    {activeSearchQuery ? (
-                      <NavButton
-                        onClick={clearSmartSearch}
-                        size="xs"
-                        color="red"
-                        icon={<Sparkles className="w-2.5 h-2.5" />}
-                      >
-                         <span className="max-w-[60px] truncate">{activeSearchQuery}</span>
-                         <X className="w-2.5 h-2.5 ml-1 opacity-50 group-hover:opacity-100" />
-                      </NavButton>
-                    ) : (
-                      <NavButton 
-                        onClick={() => setIsSearchOpen(true)}
-                        size="xs"
-                        color="purple"
-                        icon={<Sparkles className="w-2.5 h-2.5" />}
-                      >
-                        智能体检索
-                      </NavButton>
-                    )}
-                    
-                    <NavButton 
-                      onClick={() => setIsAllCamerasOpen(true)}
-                      size="xs"
-                      color="cyan"
-                      icon={<Video className="w-2.5 h-2.5" />}
-                    >
-                      全部监控
-                    </NavButton>
-                </div>
-              }
-            >
-              <SurveillanceWall 
-                data={(filteredSurveillance || dashboardData.surveillanceData) as any} 
-              />
-            </TechCard>
+            <KeyAreaMonitor surveillanceData={dashboardData.surveillanceData} onNavigateToVideo={() => onNavigate('video')} />
           </div>
         </div>
 
       </div>
-      
-      {/* Global Modals */}
-      <AllCamerasModal isOpen={isAllCamerasOpen} onClose={() => setIsAllCamerasOpen(false)} />
-      <SmartSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} onSearch={handleSmartSearch} />
     </div>
   );
 };

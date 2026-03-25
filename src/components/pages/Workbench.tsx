@@ -1,6 +1,7 @@
 import React from "react";
-import { WorkbenchHeader } from "../organisms/WorkbenchHeader";
+import { DashboardHeader } from "../organisms/DashboardHeader";
 import { AssistantCard } from "../molecules/AssistantCard";
+import { TabId } from "../../types";
 import {
   CalendarRange,
   Siren,
@@ -19,10 +20,14 @@ import {
 } from "lucide-react";
 
 interface WorkbenchProps {
+  currentTab: TabId;
+  onTabChange: (tab: TabId) => void;
   onNavigate?: (tab: any) => void;
 }
 
 export const Workbench = ({
+  currentTab,
+  onTabChange,
   onNavigate,
 }: WorkbenchProps) => {
 
@@ -169,7 +174,7 @@ export const Workbench = ({
       {/* Background Ambient */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-900/10 blur-[120px] rounded-full pointer-events-none" />
 
-      <WorkbenchHeader />
+      <DashboardHeader currentTab={currentTab} onTabChange={onTabChange} />
 
       <div className="flex-1 flex overflow-hidden w-full max-w-[1920px] mx-auto">
         

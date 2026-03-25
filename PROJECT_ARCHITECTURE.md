@@ -29,7 +29,7 @@
 模板决定了页面的骨架。
 - `CenterConsoleLayout.tsx`: 中间控制台布局（典型的大屏布局，包含顶部标题区、中间主图区、底部卡片区）
 - `FixedResolutionLayout.tsx`: 固定分辨率布局（用于 1920x1080 适配）
-- `PortalLayout.tsx`: 门户类平铺布局
+- `PortalLayout.tsx`: 门户内容布局（简单包装容器）
 
 ### 2.3 Organisms (生物)
 具有独立业务意义的复杂模块。
@@ -170,7 +170,7 @@ graph TD
 | `TechPictorialBar` | 1 | - |
 | `TechRankList` | 1 | TrendIndicator (atoms) |
 | `VoronoiMap` | 1 | VoronoiCell (atoms) |
-| `WorkbenchDropdown` | 0 | PortalSidebar (organisms) |
+| `WorkbenchDropdown` | 0 | - |
 | `PassengerTimeline` | 1 | - |
 | `PassengerWarningHistory` | 1 | - |
 | `AnomalyCard` | 1 | - |
@@ -194,7 +194,6 @@ graph TD
 | :--- | :--- | :--- |
 | `data` | 16 | - |
 | `LeafletMetroMap` | 4 | MetroStationMarker (atoms), AnomalyListItem (molecules), MapControls (molecules), MapLegend (molecules), MetroInfoPanel (molecules), PoliceUnitCard (molecules), data (organisms) |
-| `PortalSidebar` | 4 | - |
 | `AgentInteractionPanel` | 3 | AgentChatBubble (molecules), AgentChatInput (molecules), AgentPanelHeader (molecules), AnomalyListItem (molecules), PoliceUnitCard (molecules) |
 | `KnowledgeGraph` | 3 | KnowledgeGraphNode (molecules) |
 | `TaskMonitorPanel` | 3 | - |
@@ -273,7 +272,7 @@ graph TD
 | :--- | :--- | :--- |
 | `CenterConsoleLayout` | 1 | - |
 | `FixedResolutionLayout` | 1 | - |
-| `PortalLayout` | 1 | PortalSidebar (organisms) |
+| `PortalLayout` | 1 | - |
 
 ### 5.5 Pages 层级
 | 组件名称 | 复用次数 | 依赖项 |

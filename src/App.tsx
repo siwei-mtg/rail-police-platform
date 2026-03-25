@@ -16,7 +16,7 @@ import { StationProfilePage } from './components/pages/StationProfilePage'; // N
 import { AgentStore } from './components/pages/AgentStore'; // This is Agent Store
 import { PortalLayout } from './components/templates/PortalLayout';
 import { FixedResolutionLayout } from './components/templates/FixedResolutionLayout';
-import { TabId } from './components/organisms/PortalSidebar';
+import { TabId } from './types';
 import { DashboardHeader } from './components/organisms/DashboardHeader';
 import { Toaster } from 'sonner@2.0.3';
 import { DndProvider } from 'react-dnd';
@@ -40,7 +40,7 @@ function App() {
           <div className="flex flex-col w-full h-full bg-[#020617] overflow-hidden animate-in fade-in duration-300">
             <DashboardHeader currentTab={currentTab} onTabChange={setCurrentTab} />
             <main className="flex-1 relative overflow-hidden flex flex-col">
-              {currentTab === 'strategic' && <StrategicWindow />}
+              {currentTab === 'strategic' && <StrategicWindow onNavigate={setCurrentTab} />}
               {currentTab === 'tactical' && <TacticWindow />}
               {currentTab === 'scheduling' && <SchedulingPage />}
               {currentTab === 'dispatch' && <TaskDispatchPage />}
@@ -61,7 +61,7 @@ function App() {
             onTabChange={setCurrentTab}
           >
 
-            {currentTab === 'operational' && <Workbench onNavigate={setCurrentTab} />}
+            {currentTab === 'operational' && <Workbench currentTab={currentTab} onTabChange={setCurrentTab} onNavigate={setCurrentTab} />}
             {currentTab === 'store' && <AgentStore />}
           </PortalLayout>
         )}

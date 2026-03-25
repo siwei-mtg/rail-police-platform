@@ -1,12 +1,11 @@
 import React from 'react';
-import { Home, Globe, Crosshair, FolderOpen, Bot } from 'lucide-react';
+import { Globe, Crosshair, FolderOpen, Bot } from 'lucide-react';
 import { Button } from '../ui/button';
 import { cn } from '../ui/utils';
 import { FUIHeader } from './FUIHeader';
 import { DateTimeWeather } from '../atoms/DateTimeWeather';
 import { NavButton } from '../atoms/NavButton';
-import { TabId } from './PortalSidebar';
-import { WorkbenchDropdown } from '../molecules/WorkbenchDropdown';
+import { TabId } from '../../types';
 
 interface DashboardHeaderProps {
   currentTab: TabId;
@@ -23,29 +22,28 @@ export const DashboardHeader = ({ currentTab, onTabChange }: DashboardHeaderProp
           {/* Navigation */}
           <nav className="hidden md:flex items-center gap-1 bg-[#081E3F]/50 p-1 rounded-md border border-cyan-500/20">
             <NavButton 
-              active={currentTab === 'home'} 
-              onClick={() => onTabChange('home')}
-              icon={<Home size={16} />}
-            >
-              主页
-            </NavButton>
-            <NavButton 
               active={currentTab === 'strategic'} 
               onClick={() => onTabChange('strategic')}
               icon={<Globe size={16} />}
             >
               战略视窗
             </NavButton>
-            <NavButton 
-              active={currentTab === 'tactical'} 
+            <NavButton
+              active={currentTab === 'tactical'}
               onClick={() => onTabChange('tactical')}
               icon={<Crosshair size={16} />}
             >
               战术视窗
             </NavButton>
-            <WorkbenchDropdown currentTab={currentTab} onTabChange={onTabChange} />
-            <NavButton 
-              active={currentTab === 'store'} 
+            <NavButton
+              active={currentTab === 'operational'}
+              onClick={() => onTabChange('operational')}
+              icon={<FolderOpen size={16} />}
+            >
+              警务工作台
+            </NavButton>
+            <NavButton
+              active={currentTab === 'store'}
               onClick={() => onTabChange('store')}
               icon={<Bot size={16} />}
             >
