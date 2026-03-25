@@ -15,6 +15,7 @@ import { getMockData } from '../utils/mockData';
 import { AccidentDetailDialog } from '../organisms/AccidentDetailDialog';
 import { AllCamerasModal } from '../organisms/AllCamerasModal';
 import { SmartSearchModal } from '../organisms/SmartSearchModal';
+import { NavButton } from '../atoms/NavButton';
 
 export const StrategicWindow = () => {
   // --- Tech Theme Colors ---
@@ -238,33 +239,35 @@ export const StrategicWindow = () => {
               className="h-full backdrop-blur-md bg-[hsl(var(--card))/95]"
               action={
                 <div className="flex items-center gap-2">
-                   {activeSearchQuery ? (
-                     <button
+                    {activeSearchQuery ? (
+                      <NavButton
                         onClick={clearSmartSearch}
-                        className="flex items-center gap-1.5 px-2 py-0.5 bg-cyan-950/80 border border-cyan-500/50 text-cyan-300 text-[10px] rounded hover:bg-red-950/50 hover:border-red-500/50 hover:text-red-400 transition-all group"
-                        title="清除搜索结果"
-                     >
-                        <Sparkles className="w-3 h-3 text-cyan-400 group-hover:text-red-400" />
-                        <span className="max-w-[60px] truncate">{activeSearchQuery}</span>
-                        <X className="w-3 h-3 ml-1 opacity-50 group-hover:opacity-100" />
-                     </button>
-                   ) : (
-                    <button 
-                      onClick={() => setIsSearchOpen(true)}
-                      className="flex items-center gap-1.5 px-2 py-0.5 bg-purple-950/30 border border-purple-500/30 text-purple-300 text-[10px] rounded hover:bg-purple-900/50 transition-colors"
+                        size="xs"
+                        color="red"
+                        icon={<Sparkles className="w-2.5 h-2.5" />}
+                      >
+                         <span className="max-w-[60px] truncate">{activeSearchQuery}</span>
+                         <X className="w-2.5 h-2.5 ml-1 opacity-50 group-hover:opacity-100" />
+                      </NavButton>
+                    ) : (
+                      <NavButton 
+                        onClick={() => setIsSearchOpen(true)}
+                        size="xs"
+                        color="purple"
+                        icon={<Sparkles className="w-2.5 h-2.5" />}
+                      >
+                        智能体检索
+                      </NavButton>
+                    )}
+                    
+                    <NavButton 
+                      onClick={() => setIsAllCamerasOpen(true)}
+                      size="xs"
+                      color="cyan"
+                      icon={<Video className="w-2.5 h-2.5" />}
                     >
-                      <Sparkles className="w-3 h-3" />
-                      智能体检索
-                    </button>
-                   )}
-                   
-                  <button 
-                    onClick={() => setIsAllCamerasOpen(true)}
-                    className="flex items-center gap-1.5 px-2 py-0.5 bg-cyan-950/50 border border-cyan-500/30 text-cyan-400 text-[10px] rounded hover:bg-cyan-900/50 transition-colors"
-                  >
-                    <Video className="w-3 h-3" />
-                    全部监控
-                  </button>
+                      全部监控
+                    </NavButton>
                 </div>
               }
             >

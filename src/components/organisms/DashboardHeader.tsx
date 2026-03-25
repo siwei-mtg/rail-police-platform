@@ -4,6 +4,7 @@ import { Button } from '../ui/button';
 import { cn } from '../ui/utils';
 import { FUIHeader } from './FUIHeader';
 import { DateTimeWeather } from '../atoms/DateTimeWeather';
+import { NavButton } from '../atoms/NavButton';
 import { TabId } from './PortalSidebar';
 import { WorkbenchDropdown } from '../molecules/WorkbenchDropdown';
 
@@ -61,21 +62,3 @@ export const DashboardHeader = ({ currentTab, onTabChange }: DashboardHeaderProp
     />
   );
 };
-
-const NavButton = ({ active, children, onClick, icon }: { active: boolean; children: React.ReactNode; onClick: () => void; icon: React.ReactNode }) => (
-  <Button
-    variant="ghost"
-    size="sm"
-    onClick={onClick}
-    className={cn(
-      "gap-2 text-muted-foreground hover:text-cyan-100 hover:bg-white/5 transition-all relative overflow-hidden group",
-      active && "text-cyan-400 font-bold bg-cyan-950/40 border border-cyan-500/30 shadow-[inset_0_0_10px_rgba(6,182,212,0.2)]"
-    )}
-  >
-    {/* Hover glow effect */}
-    <div className="absolute inset-0 bg-cyan-400/0 group-hover:bg-cyan-400/5 transition-colors" />
-    
-    {icon}
-    {children}
-  </Button>
-);
