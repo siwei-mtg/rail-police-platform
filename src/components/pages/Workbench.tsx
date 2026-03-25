@@ -101,16 +101,6 @@ export const Workbench = ({
       tags: ["数字底座", "空间结构"],
     },
     {
-      id: "equipment",
-      category: "basic",
-      title: "装备管理",
-      description:
-        "数字化全流程管理警用装备，涵盖库存监控、领用归还及维护保养。",
-      icon: <Shield />,
-      colorTheme: "slate",
-      tags: ["全流程", "库存监控"],
-    },
-    {
       id: "video",
       category: "basic",
       title: "视频管理",
@@ -246,7 +236,6 @@ export const Workbench = ({
                           tags={[...module.tags]}
                           onClick={() => {
                             if (module.id === "personnel") onNavigate?.("personnel");
-                            if (module.id === "equipment") onNavigate?.("equipment");
                             if (module.id === "video") onNavigate?.("video");
                             if (module.id === "alarm") onNavigate?.("alarm");
                             if (module.id === "passenger") onNavigate?.("passenger");

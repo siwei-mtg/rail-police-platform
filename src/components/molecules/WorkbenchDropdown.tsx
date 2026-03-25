@@ -60,12 +60,6 @@ const WORKBENCH_MODULES = [
     category: "支撑功能"
   },
   {
-    id: "equipment",
-    title: "装备管理",
-    icon: <Shield />,
-    category: "支撑功能"
-  },
-  {
     id: "video",
     title: "视频管理",
     icon: <Video />,
@@ -111,7 +105,7 @@ interface WorkbenchDropdownProps {
 
 export const WorkbenchDropdown = ({ currentTab, onTabChange }: WorkbenchDropdownProps) => {
   // Determine if we are in one of the workbench sub-modules
-  const isWorkbenchActive = currentTab === 'operational' || currentTab === 'scheduling' || currentTab === 'dispatch' || currentTab === 'personnel' || currentTab === 'equipment' || currentTab === 'video' || currentTab === 'alarm' || currentTab === 'patrol' || currentTab === 'attendance' || currentTab === 'data-assets' || currentTab === 'passenger' || currentTab === 'system-map' || currentTab === 'station-archive';
+  const isWorkbenchActive = currentTab === 'operational' || currentTab === 'scheduling' || currentTab === 'dispatch' || currentTab === 'personnel' || currentTab === 'video' || currentTab === 'alarm' || currentTab === 'patrol' || currentTab === 'attendance' || currentTab === 'data-assets' || currentTab === 'passenger' || currentTab === 'system-map' || currentTab === 'station-archive';
   
   // Calculate selected value for RadioGroup
   const selectedValue = currentTab === 'operational' ? 'overview' : currentTab;
@@ -119,7 +113,7 @@ export const WorkbenchDropdown = ({ currentTab, onTabChange }: WorkbenchDropdown
   const handleValueChange = (value: string) => {
     if (value === 'overview') {
       onTabChange('operational');
-    } else if (['scheduling', 'dispatch', 'personnel', 'equipment', 'video', 'alarm', 'patrol', 'attendance', 'data-assets', 'passenger', 'system-map', 'station-archive'].includes(value)) {
+    } else if (['scheduling', 'dispatch', 'personnel', 'video', 'alarm', 'patrol', 'attendance', 'data-assets', 'passenger', 'system-map', 'station-archive'].includes(value)) {
       onTabChange(value as TabId);
     } else {
       // For unimplemented modules, we default to operational overview for now
@@ -194,7 +188,7 @@ export const WorkbenchDropdown = ({ currentTab, onTabChange }: WorkbenchDropdown
                     key={module.id} 
                     value={module.id} 
                     className="cursor-pointer focus:bg-cyan-500/20 focus:text-cyan-100 data-[state=checked]:text-cyan-400 data-[state=checked]:bg-cyan-950/30"
-                    disabled={module.id !== 'personnel' && module.id !== 'equipment' && module.id !== 'video' && module.id !== 'alarm' && module.id !== 'passenger' && module.id !== 'station-archive'}
+                    disabled={module.id !== 'personnel' && module.id !== 'video' && module.id !== 'alarm' && module.id !== 'passenger' && module.id !== 'station-archive'}
                  >
                     <span className="mr-3 opacity-70 flex items-center justify-center w-4">
                         {React.cloneElement(module.icon as React.ReactElement, { size: 16 })}

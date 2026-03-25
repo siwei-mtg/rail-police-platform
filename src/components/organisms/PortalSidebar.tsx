@@ -19,7 +19,6 @@ import {
 } from "../ui/tooltip";
 
 export type TabId =
-  | "home"
   | "strategic"
   | "tactical"
   | "operational"
@@ -28,7 +27,6 @@ export type TabId =
   | "dispatch"
   | "patrol"
   | "personnel"
-  | "equipment"
   | "alarm"
   | "attendance"
   | "video"
@@ -40,7 +38,6 @@ export type TabId =
 interface PortalSidebarProps {
   currentTab: TabId;
   onTabChange: (tab: TabId) => void;
-  onNewChat?: () => void;
   className?: string;
 }
 
@@ -152,7 +149,6 @@ const NavItem = ({
 export const PortalSidebar = ({
   currentTab,
   onTabChange,
-  onNewChat,
   className,
 }: PortalSidebarProps) => {
   const [isExpanded, setIsExpanded] = useState(true);
@@ -217,49 +213,13 @@ export const PortalSidebar = ({
         </button>
       )}
 
-      {/* New Chat Button */}
-      <div className="mb-6 w-full">
-        {isExpanded ? (
-          <button 
-            onClick={onNewChat}
-            className="w-full h-12 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg flex items-center justify-center gap-2 text-base font-medium transition-all shadow-lg shadow-cyan-900/20 hover:shadow-cyan-600/30"
-          >
-            <Plus size={20} />
-            <span>新对话</span>
-          </button>
-        ) : (
-          <TooltipProvider delayDuration={0}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <button 
-                  onClick={onNewChat}
-                  className="w-12 h-12 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg flex items-center justify-center transition-all shadow-lg shadow-cyan-900/20"
-                >
-                  <Plus size={24} />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent
-                side="right"
-                className="bg-slate-900 border-slate-700 text-white text-sm"
-              >
-                新对话
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        )}
-      </div>
+
 
       {/* Navigation Scroll Area */}
       <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-800 w-full flex flex-col gap-1.5">
         <SectionLabel label="Menu" expanded={isExpanded} />
 
-        <NavItem
-          icon={<Home size={20} />}
-          label="主页"
-          active={currentTab === "home"}
-          expanded={isExpanded}
-          onClick={() => onTabChange("home")}
-        />
+
 
         <NavItem
           icon={<FolderOpen size={20} />}
@@ -290,31 +250,7 @@ export const PortalSidebar = ({
           onClick={() => onTabChange("tactical")}
         />
 
-        {/* Recent Chats Section - Only visible when expanded */}
-        {isExpanded && (
-          <>
-            <SectionLabel
-              label="聊天记录"
-              expanded={isExpanded}
-            />
-            <div className="flex flex-col gap-1 px-2">
-              {[
-                "奥体中心站监控调取",
-                "今日全网警情指标统计",
-                "反恐应急预案查询",
-                "客流高峰期风险研判",
-                "跨站协同处置方案生成",
-              ].map((item, i) => (
-                <button
-                  key={i}
-                  className="text-left text-base text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 py-2 px-2 rounded-md truncate transition-colors"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
+
       </div>
     </div>
   );

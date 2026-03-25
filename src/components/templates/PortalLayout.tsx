@@ -8,13 +8,12 @@ interface PortalLayoutProps {
   onNewChat?: () => void;
 }
 
-export const PortalLayout = ({ children, currentTab, onTabChange, onNewChat }: PortalLayoutProps) => {
+export const PortalLayout = ({ children, currentTab, onTabChange }: PortalLayoutProps) => {
   return (
     <div className="flex w-full h-full bg-[#020617] overflow-hidden">
       <PortalSidebar 
         currentTab={currentTab} 
         onTabChange={onTabChange} 
-        onNewChat={onNewChat}
       />
       <div className="flex-1 h-full overflow-hidden relative">
         {children}

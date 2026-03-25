@@ -16,16 +16,14 @@
 ## 2. 组件清单 (Component Inventory)
 
 ### 2.1 Pages (页面)
-页面是系统的顶层视图，负责业务逻辑的聚合。
-- `StrategicWindow.tsx`: 交通事故/警情大屏
+页面是系统的顶层视图，负责业务逻辑所在的聚合。
+- `StrategicWindow.tsx`: 交通事故/警情大屏 (默认首页)
 - `Workbench.tsx`: 运营指挥中心大屏
-- `PortalPage.tsx`: 系统主门户/工作台
 - `PatrolManagementPage.tsx`: 巡检管理页面
 - `SchedulingPage.tsx`: 排班管理页面
 - `TacticWindow.tsx`: 违章分析大屏
 - `AgentStore.tsx`: AI 智能体仓库
-- `SystemMapPage.tsx`: 系统拓扑图页面
-- ... (共 18 个页面)
+- ... (共 15 个页面)
 
 ### 2.2 Templates (模板)
 模板决定了页面的骨架。
@@ -36,7 +34,7 @@
 ### 2.3 Organisms (生物)
 具有独立业务意义的复杂模块。
 - **地图类**: `TrafficMapGL`, `LeafletMetroMap`, `PatrolMap`, `DomainDistributionMap`
-- **监控类**: `SurveillanceWall`, `EventSurveillancePanel`, `HorizontalSurveillanceWall`
+- **监控类**: `SurveillanceWall`, `EventSurveillancePanel`
 - **列表/侧边栏**: `IncidentListSidebar`, `OrgSidebar`, `CameraSidebar`, `AssetListPanel`
 - **弹窗/表单**: `AccidentDetailDialog`, `CommandDispatchModal`, `PersonnelEntryForm`
 - **特定领域**: `ScheduleBoard` (排班表), `IntelligenceGraph` (情报图谱)
@@ -45,12 +43,12 @@
 高度复用的功能性组件。
 - **图表类**: `TechBarChart`, `TechRoseChart`, `TechRankList`, `TechAreaChart`
 - **卡片类**: `TechCard`, `CoreKpiCard`, `AgentDispatchCard`, `AnomalyCard`
-- **交互类**: `AgentChatBubble`, `CommonQuestionItem`, `StationSelector`
+- **交互类**: `AgentChatBubble`, `StationSelector`
 - **指标类**: `DataMetricCard`, `AttendanceStatsBar`
 
 ### 2.5 Atoms (原子)
 最基础的视觉元素。
-- **装饰**: `AmbientGlow`, `GlowingOrb`, `HeaderDecorations`, `MapGridBackground`
+- **装饰**: `AmbientGlow`, `HeaderDecorations`, `MapGridBackground`
 - **状态**: `StatusBadge`, `PoliceStatusBadge`, `AttendanceStatusBadge`
 - **交互**: `SmartSearchButton`, `ExternalLinkButton`, `AgentAvatar`
 - **地理元素**: `MetroStationMarker`, `PatrolPoint`, `MapNodeIcon`
@@ -82,9 +80,9 @@ graph TD
 
 ## 4. 样式规范 (Styling Standards)
 - **CSS**: 采用原生的 Vanilla CSS 或 Tailwind CSS 类名（见 `StrategicWindow` 中的 `className` 使用）。
-- **主题化**: 使用 CSS 变量（Variables）或常量对象（如 `THEME` object）控制赛博朋克/科技感视觉（Cyan/Blue 主色调）。
-- **高保真设计**: 结合 Figma 导出的 SVG 路径（`imports/` 目录）和磨砂玻璃效果（`backdrop-blur-md`）。
-## 5. 组组件依赖与复用统计 (Component Dependencies & Reuse Stats)
+- **主题化**: 使用 CSS 变量 (Variables) 或常量对象 (如 `THEME` object) 控制赛博朋克/科技感视觉 (Cyan/Blue 主色调)。
+- **高保真设计**: 结合 Figma 导出的 SVG 路径 (`imports/` 目录) 和磨砂玻璃效果 (`backdrop-blur-md`)。
+## 5. 组件依赖与复用统计 (Component Dependencies & Reuse Stats)
 
 ### 5.1 Atoms 层级
 | 组件名称 | 复用次数 | 依赖项 |
@@ -101,7 +99,6 @@ graph TD
 | `AttendanceStatCard` | 1 | - |
 | `AttendanceStatusBadge` | 1 | - |
 | `DateTimeWeather` | 1 | - |
-| `GlowingOrb` | 1 | - |
 | `HeaderDecorations` | 1 | HeaderPaths (atoms) |
 | `HeatmapLayer` | 1 | - |
 | `PoliceStatusBadge` | 1 | - |
@@ -109,7 +106,6 @@ graph TD
 | `SmartSearchButton` | 1 | - |
 | `StaticMapBackground` | 1 | - |
 | `StatusBadge` | 1 | - |
-| `ThinkingIndicator` | 1 | - |
 | `TypewriterText` | 1 | - |
 | `TypingText` | 1 | - |
 | `VoronoiCell` | 1 | - |
@@ -157,15 +153,10 @@ graph TD
 | `AttendanceOrgSidebar` | 1 | SharedOrgSidebar (organisms) |
 | `AttendanceStatsBar` | 1 | AttendanceStatCard (atoms) |
 | `AttendanceWarningCard` | 1 | - |
-| `CommonQuestionItem` | 1 | - |
-| `ConsoleCard` | 1 | - |
 | `DataMetricCard` | 1 | - |
-| `DrillDownResult` | 1 | - |
 | `HeaderTitle` | 1 | HeaderPaths (atoms) |
 | `InteractiveMapBoard` | 1 | - |
-| `KnowledgeAnswerCard` | 1 | - |
 | `KnowledgeGraphNode` | 1 | - |
-| `MessageBubble` | 1 | MessageActionBar (molecules) |
 | `MetroMapLayer` | 1 | MetroLineLayer (atoms), MetroStationMarker (atoms) |
 | `MobileDeviceFrame` | 1 | - |
 | `ObjectProfileHeader` | 1 | - |
@@ -174,12 +165,10 @@ graph TD
 | `PersonnelList` | 1 | - |
 | `PoliceRecalculationDialog` | 1 | - |
 | `ResultConfirmationDialog` | 1 | - |
-| `ResultGridMessage` | 1 | MessageActionBar (molecules), SurveillanceFeedItem (molecules), SurveillanceQuadGrid (organisms), data (organisms) |
 | `SectionDivider` | 1 | - |
 | `TechBarChart` | 1 | - |
 | `TechPictorialBar` | 1 | - |
 | `TechRankList` | 1 | TrendIndicator (atoms) |
-| `ThinkingProcess` | 1 | AgentReasoningBlock (molecules), AgentTodoList (molecules) |
 | `VoronoiMap` | 1 | VoronoiCell (atoms) |
 | `WorkbenchDropdown` | 1 | PortalSidebar (organisms) |
 | `PassengerTimeline` | 1 | - |
@@ -214,15 +203,12 @@ graph TD
 | `PoliceResourceOrgChart` | 2 | - |
 | `SharedOrgSidebar` | 2 | data (organisms) |
 | `SmartSearchModal` | 2 | - |
-| `SurveillanceQuadGrid` | 2 | SurveillanceFeedItem (molecules) |
 | `AllCamerasModal` | 1 | ResourceTreeNode (molecules), VideoFeedCard (molecules), data (organisms) |
 | `AnomalyDetailPanel` | 1 | LoadingSpinner (atoms), AgentComputingLoader (molecules), AnomalyListItem (molecules), FUICollapsibleSection (molecules), IntelligenceGraph (organisms) |
 | `AnomalySummaryPanel` | 1 | AnomalyListItem (molecules), AnomalyDetailPanel (organisms) |
 | `AssetListPanel` | 1 | - |
 | `CaseDossier` | 1 | - |
-| `ChatInputBar` | 1 | - |
 | `CommandDispatchModal` | 1 | AnomalyListItem (molecules), PoliceUnitCard (molecules) |
-| `CommonQuestionList` | 1 | CommonQuestionItem (molecules) |
 | `CreateTaskForm` | 1 | TaskMonitorPanel (organisms), data (organisms) |
 | `DashboardHeader` | 1 | DateTimeWeather (atoms), WorkbenchDropdown (molecules), FUIHeader (organisms), PortalSidebar (organisms) |
 | `DataCollectionModal` | 1 | DataCollectionProgress (molecules) |
@@ -231,17 +217,14 @@ graph TD
 | `DomainDistributionMap` | 1 | VoronoiMap (molecules) |
 | `EventSurveillancePanel` | 1 | SmartSearchButton (atoms), AgentComputingLoader (molecules), SurveillanceFeedItem (molecules) |
 | `FUIHeader` | 1 | HeaderDecorations (atoms), HeaderTitle (molecules) |
-| `HorizontalSurveillanceWall` | 1 | SurveillanceFeedItem (molecules) |
 | `IncidentListSidebar` | 1 | - |
 | `IncidentRelationGraph` | 1 | KnowledgeGraph (organisms) |
 | `IncidentWikiDetail` | 1 | SectionHeader (atoms) |
 | `IntelligenceGraph` | 1 | KnowledgeGraph (organisms) |
 | `ObjectProfilePanel` | 1 | FUICollapsibleSection (molecules), ObjectProfileHeader (molecules), PersonnelList (molecules) |
 | `PoliceUnitsPanel` | 1 | AgentComputingLoader (molecules), PoliceUnitCard (molecules) |
-| `PortalTopBar` | 1 | - |
 | `RightDetailPanel` | 1 | DeploymentGantt (molecules), SchemeCard (molecules), CaseDossier (organisms), data (organisms) |
 | `StoreHeader` | 1 | - |
-| `SuggestionGrid` | 1 | - |
 | `SurveillanceWall` | 1 | SurveillanceFeedItem (molecules) |
 | `TaskDetailDrawer` | 1 | PoliceResourceOrgChart (organisms), TaskMonitorPanel (organisms) |
 | `TechKpiCard` | 1 | TrendIndicator (atoms) |
@@ -249,10 +232,6 @@ graph TD
 | `WorkbenchHeader` | 1 | - |
 | `AttendanceFeed` | 1 | AttendanceWarningCard (molecules) |
 | `AttendanceList` | 1 | AttendanceStatusBadge (atoms) |
-| `EquipmentAnalysisDashboard` | 1 | TechRoseChart (molecules) |
-| `EquipmentCategorySidebar` | 1 | - |
-| `EquipmentLiveList` | 1 | - |
-| `EquipmentMetricsBar` | 1 | - |
 | `PassengerHeader` | 1 | - |
 | `PassengerIdentityCard` | 1 | PassengerTimeline (molecules) |
 | `PassengerRelationPanel` | 1 | PassengerWarningHistory (molecules), KnowledgeGraph (organisms) |
@@ -278,13 +257,8 @@ graph TD
 | `CameraDetailPanel` | 1 | - |
 | `CameraSidebar` | 1 | ResourceTreeNode (molecules) |
 | `VideoGrid` | 1 | VideoFeedCard (molecules) |
-| `AIChatFloat` | 0 | AgentInteractionPanel (organisms) |
 | `CategorySidebar` | 0 | - |
 | `GothamScenario` | 0 | - |
-| `HomePageCard` | 0 | TechCard (molecules) |
-| `LiveAlertFeed` | 0 | TechCard (molecules) |
-| `PortalChatInput` | 0 | - |
-| `ScenarioOverlay` | 0 | TechCard (molecules) |
 | `SchemeEvaluationSection` | 0 | SchemeCard (molecules) |
 | `ShiftEditModal` | 0 | - |
 | `TechSortableTable` | 0 | - |
@@ -311,18 +285,10 @@ graph TD
 | `AgentStore` | 1 | AssistantCard (molecules), StoreHeader (organisms) |
 | `AttendancePage` | 1 | AttendanceOrgSidebar (molecules), AttendanceStatsBar (molecules), AttendanceFeed (organisms), AttendanceList (organisms) |
 | `DataAssetsPage` | 1 | DataMetricCard (molecules), PageHeader (molecules), SectionDivider (molecules), AssetListPanel (organisms), DomainDistributionMap (organisms) |
-| `EquipmentPage` | 1 | EquipmentAnalysisDashboard (organisms), EquipmentCategorySidebar (organisms), EquipmentLiveList (organisms), EquipmentMetricsBar (organisms) |
 | `CasesProfilePage` | 1 | AgentInteractionPanel (organisms), IncidentListSidebar (organisms), IncidentRelationGraph (organisms), IncidentWikiDetail (organisms) |
-| `Workbench` | 1 | AssistantCard (molecules), WorkbenchHeader (organisms) |
-| `PassengerProfilePage` | 1 | PassengerHeader (organisms), PassengerIdentityCard (organisms), PassengerRelationPanel (organisms), PassengerTrajectoryPanel (organisms) |
-| `PatrolManagementPage` | 1 | PatrolPlanCard (molecules), PatrolMap (organisms), PatrolRouteDetail (organisms), PatrolRouteForm (organisms), PatrolSidebar (organisms) |
-| `PersonnelProfilePage` | 1 | SharedOrgSidebar (organisms), PersonnelDetailPanel (organisms), PersonnelEntryForm (organisms), PersonnelMainContent (organisms) |
-| `PortalPage` | 1 | GlowingOrb (atoms), ThinkingIndicator (atoms), DrillDownResult (molecules), KnowledgeAnswerCard (molecules), MessageBubble (molecules), ResultGridMessage (molecules), SurveillanceFeedItem (molecules), ThinkingProcess (molecules), ChatInputBar (organisms), CommonQuestionList (organisms), HorizontalSurveillanceWall (organisms), PortalTopBar (organisms), SuggestionGrid (organisms), SurveillanceQuadGrid (organisms) |
 | `SchedulingPage` | 1 | AutoScheduleModal (organisms), ScheduleBoard (organisms), ScheduleHeader (organisms), ScheduleLeftSidebar (organisms), ScheduleRightSidebar (organisms), data (organisms) |
 | `SystemMapPage` | 1 | SystemMapCanvas (organisms) |
 | `TaskDispatchPage` | 1 | AnomalyListItem (molecules), CreateTaskForm (organisms), LeafletMetroMap (organisms), PoliceResourceOrgChart (organisms), TaskDetailDrawer (organisms), TaskMonitorPanel (organisms) |
 | `VideoProfilePage` | 1 | data (organisms), CameraDetailPanel (organisms), CameraSidebar (organisms), VideoGrid (organisms) |
 | `TacticWindow` | 1 | AmbientGlow (atoms), MetroStationMarker (atoms), AnomalyListItem (molecules), DataCollectionProgress (molecules), DeploymentGantt (molecules), PersonSearchConfigModal (molecules), PoliceRecalculationDialog (molecules), PoliceUnitCard (molecules), ResultConfirmationDialog (molecules), SurveillanceFeedItem (molecules), AccidentDetailDialog (organisms), AgentInteractionPanel (organisms), AnomalySummaryPanel (organisms), CommandDispatchModal (organisms), DataCollectionModal (organisms), DisposalAppWindow (organisms), EventSurveillancePanel (organisms), LeafletMetroMap (organisms), ObjectProfilePanel (organisms), PoliceUnitsPanel (organisms), RightDetailPanel (organisms), SmartSearchModal (organisms), TimelinePanel (organisms), TrafficMapGL (organisms) |
-| `HomePage` | 0 | ConsoleCard (molecules), CenterConsoleLayout (templates) |
-
-
+| `Workbench` | 1 | - |
