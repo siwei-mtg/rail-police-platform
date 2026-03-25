@@ -170,7 +170,7 @@ graph TD
 | `TechPictorialBar` | 1 | - |
 | `TechRankList` | 1 | TrendIndicator (atoms) |
 | `VoronoiMap` | 1 | VoronoiCell (atoms) |
-| `WorkbenchDropdown` | 1 | PortalSidebar (organisms) |
+| `WorkbenchDropdown` | 0 | PortalSidebar (organisms) |
 | `PassengerTimeline` | 1 | - |
 | `PassengerWarningHistory` | 1 | - |
 | `AnomalyCard` | 1 | - |
@@ -210,7 +210,7 @@ graph TD
 | `CaseDossier` | 1 | - |
 | `CommandDispatchModal` | 1 | AnomalyListItem (molecules), PoliceUnitCard (molecules) |
 | `CreateTaskForm` | 1 | TaskMonitorPanel (organisms), data (organisms) |
-| `DashboardHeader` | 1 | DateTimeWeather (atoms), WorkbenchDropdown (molecules), FUIHeader (organisms), PortalSidebar (organisms) |
+| `DashboardHeader` | 2 | DateTimeWeather (atoms), FUIHeader (organisms), NavButton (atoms) |
 | `DataCollectionModal` | 1 | DataCollectionProgress (molecules) |
 | `DisposalAppWindow` | 1 | MobileDeviceFrame (molecules), DisposalTaskDetail (organisms) |
 | `DisposalTaskDetail` | 1 | InfoRow (molecules) |
@@ -229,7 +229,6 @@ graph TD
 | `TaskDetailDrawer` | 1 | PoliceResourceOrgChart (organisms), TaskMonitorPanel (organisms) |
 | `TechKpiCard` | 1 | TrendIndicator (atoms) |
 | `TimelinePanel` | 1 | - |
-| `WorkbenchHeader` | 1 | - |
 | `AttendanceFeed` | 1 | AttendanceWarningCard (molecules) |
 | `AttendanceList` | 1 | AttendanceStatusBadge (atoms) |
 | `PassengerHeader` | 1 | - |
@@ -265,7 +264,6 @@ graph TD
 | `TrafficMapBackground` | 0 | MapControls (molecules), MapLegend (molecules) |
 | `TrafficMapWidget` | 0 | MapControls (molecules), MapLegend (molecules), TechCard (molecules) |
 | `TrajectoryTimelinePanel` | 0 | - |
-| `WorkbenchSidebar` | 0 | - |
 | `AnomalySidebar` | 0 | AnomalyCard (molecules) |
 | `PatrolDetailDrawer` | 0 | PatrolPlanCard (molecules) |
 | `OrgSidebar` | 0 | - |
@@ -291,4 +289,4 @@ graph TD
 | `TaskDispatchPage` | 1 | AnomalyListItem (molecules), CreateTaskForm (organisms), LeafletMetroMap (organisms), PoliceResourceOrgChart (organisms), TaskDetailDrawer (organisms), TaskMonitorPanel (organisms) |
 | `VideoProfilePage` | 1 | data (organisms), CameraDetailPanel (organisms), CameraSidebar (organisms), VideoGrid (organisms) |
 | `TacticWindow` | 1 | AmbientGlow (atoms), MetroStationMarker (atoms), AnomalyListItem (molecules), DataCollectionProgress (molecules), DeploymentGantt (molecules), PersonSearchConfigModal (molecules), PoliceRecalculationDialog (molecules), PoliceUnitCard (molecules), ResultConfirmationDialog (molecules), SurveillanceFeedItem (molecules), AccidentDetailDialog (organisms), AgentInteractionPanel (organisms), AnomalySummaryPanel (organisms), CommandDispatchModal (organisms), DataCollectionModal (organisms), DisposalAppWindow (organisms), EventSurveillancePanel (organisms), LeafletMetroMap (organisms), ObjectProfilePanel (organisms), PoliceUnitsPanel (organisms), RightDetailPanel (organisms), SmartSearchModal (organisms), TimelinePanel (organisms), TrafficMapGL (organisms) |
-| `Workbench` | 1 | - |
+| `Workbench` | 1 | AssistantCard (molecules), DashboardHeader (organisms) |
