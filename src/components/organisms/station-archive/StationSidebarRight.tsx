@@ -4,23 +4,13 @@ import { Button } from '../../ui/button';
 import { Separator } from '../../ui/separator';
 import { FileText, Phone, User, Shield, Video } from 'lucide-react';
 import { cn } from '../../ui/utils';
+import { SidebarShell } from '../../molecules/SidebarShell';
 
 interface SidebarRightProps {
   selectedItem: any | null; // Detailed type would be better
 }
 
 export const StationSidebarRight = ({ selectedItem }: SidebarRightProps) => {
-  if (!selectedItem) {
-    return (
-      <aside className="w-80 bg-[#081E3F]/80 border-l border-slate-700/50 flex flex-col items-center justify-center text-slate-500 p-8 text-center backdrop-blur-md">
-        <div className="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4">
-          <FileText size={32} className="opacity-50" />
-        </div>
-        <h3 className="text-lg font-medium text-slate-300 mb-2">未选择对象</h3>
-        <p className="text-sm">请在左侧列表或中间地图上点击查看详细档案</p>
-      </aside>
-    );
-  }
 
   // Mock data generator based on selection type
   const getDetails = (item: any) => {
@@ -86,67 +76,79 @@ export const StationSidebarRight = ({ selectedItem }: SidebarRightProps) => {
   const details = getDetails(selectedItem);
 
   return (
-    <aside className="w-80 bg-[#081E3F]/80 border-l border-slate-700/50 flex flex-col backdrop-blur-md">
-      {/* Header */}
-      <div className="p-6 border-b border-slate-700/50 bg-slate-900/30">
-        <div className="flex items-start mb-4">
-          <div className="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center border border-slate-700 shadow-lg">
-            {details.icon}
-          </div>
-        </div>
-        <h2 className="text-xl font-bold text-white mb-1">{details.title}</h2>
-        <p className="text-sm text-slate-400 font-mono">{details.subtitle}</p>
-      </div>
-
-      <ScrollArea className="flex-1 p-6">
-        {/* Info Grid */}
-        <div className="space-y-6">
-          <div className="space-y-4">
-            <h4 className="text-xs font-semibold text-cyan-500 uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1 h-3 bg-cyan-500 rounded-full"/> 基础属性
-            </h4>
-            <div className="grid gap-3">
-              {details.fields.map((field, i) => (
-                <div key={i} className="flex flex-col gap-1 p-2 rounded bg-slate-800/30 border border-slate-800/50">
-                  <span className="text-[10px] text-slate-500 uppercase">{field.label}</span>
-                  <span className="text-sm text-slate-200 font-medium">{field.value}</span>
-                </div>
-              ))}
+    <SidebarShell
+      glass
+      as="aside"
+      width="w-80"
+side="right"
+      header={selectedItem ? (
+        <div className="p-6 bg-slate-900/30">
+          <div className="flex items-start mb-4">
+            <div className="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center border border-slate-700 shadow-lg">
+              {details.icon}
             </div>
           </div>
-
-          <Separator className="bg-slate-700/50" />
-
-          <div className="space-y-4">
-            <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1 h-3 bg-slate-500 rounded-full"/> 责任人信息
-            </h4>
-            <div className="flex items-center gap-4 bg-slate-800/30 p-3 rounded-lg border border-slate-800">
-              <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center">
-                <User size={20} className="text-slate-400" />
+          <h2 className="text-xl font-bold text-white mb-1">{details.title}</h2>
+          <p className="text-sm text-slate-400 font-mono">{details.subtitle}</p>
+        </div>
+      ) : undefined}
+      footer={selectedItem ? (
+        <div className="p-4 bg-slate-900/30 grid grid-cols-2 gap-3">
+          {details.actions.map((action, i) => (
+            <Button key={i} variant="outline" className="w-full text-xs h-9 border-slate-700 bg-slate-800/50 hover:bg-slate-700 hover:text-cyan-400">
+              {action}
+            </Button>
+          ))}
+        </div>
+      ) : undefined}
+      contentClassName={!selectedItem ? "flex flex-col items-center justify-center text-slate-500 p-8 text-center" : undefined}
+    >
+      {!selectedItem ? (
+        <>
+          <div className="w-16 h-16 rounded-full bg-slate-800/50 flex items-center justify-center mb-4">
+            <FileText size={32} className="opacity-50" />
+          </div>
+          <h3 className="text-lg font-medium text-slate-300 mb-2">未选择对象</h3>
+          <p className="text-sm">请在左侧列表或中间地图上点击查看详细档案</p>
+        </>
+      ) : (
+        <ScrollArea className="h-full p-6">
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <h4 className="text-xs font-semibold text-cyan-500 uppercase tracking-wider flex items-center gap-2">
+                <span className="w-1 h-3 bg-cyan-500 rounded-full"/> 基础属性
+              </h4>
+              <div className="grid gap-3">
+                {details.fields.map((field, i) => (
+                  <div key={i} className="flex flex-col gap-1 p-2 rounded bg-slate-800/30 border border-slate-800/50">
+                    <span className="text-[10px] text-slate-500 uppercase">{field.label}</span>
+                    <span className="text-sm text-slate-200 font-medium">{field.value}</span>
+                  </div>
+                ))}
               </div>
-              <div className="flex-1">
-                <div className="text-sm font-medium text-white">王警官</div>
-                <div className="text-xs text-slate-400 flex items-center gap-1">
-                  <Phone size={10} /> 138-1234-5678
+            </div>
+
+            <Separator className="bg-slate-700/50" />
+
+            <div className="space-y-4">
+              <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                <span className="w-1 h-3 bg-slate-500 rounded-full"/> 责任人信息
+              </h4>
+              <div className="flex items-center gap-4 bg-slate-800/30 p-3 rounded-lg border border-slate-800">
+                <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center">
+                  <User size={20} className="text-slate-400" />
+                </div>
+                <div className="flex-1">
+                  <div className="text-sm font-medium text-white">王警官</div>
+                  <div className="text-xs text-slate-400 flex items-center gap-1">
+                    <Phone size={10} /> 138-1234-5678
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          
-
-
-        </div>
-      </ScrollArea>
-
-      {/* Actions */}
-      <div className="p-4 border-t border-slate-700/50 bg-slate-900/30 grid grid-cols-2 gap-3">
-        {details.actions.map((action, i) => (
-          <Button key={i} variant="outline" className="w-full text-xs h-9 border-slate-700 bg-slate-800/50 hover:bg-slate-700 hover:text-cyan-400">
-            {action}
-          </Button>
-        ))}
-      </div>
-    </aside>
+        </ScrollArea>
+      )}
+    </SidebarShell>
   );
 };

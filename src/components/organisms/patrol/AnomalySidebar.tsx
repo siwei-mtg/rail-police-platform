@@ -3,6 +3,7 @@ import { Siren, Activity, History } from 'lucide-react';
 import { ScrollArea } from '../../ui/scroll-area';
 import { AnomalyCard, AnomalyCardProps } from '../../molecules/patrol/AnomalyCard';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs';
+import { SidebarShell } from '../../molecules/SidebarShell';
 
 interface AnomalySidebarProps {
     anomalies: AnomalyCardProps[];
@@ -10,15 +11,20 @@ interface AnomalySidebarProps {
 
 export const AnomalySidebar = ({ anomalies }: AnomalySidebarProps) => {
     return (
-        <div className="flex flex-col h-full bg-[#020617] border-l border-slate-800 w-[300px] shrink-0">
-            <div className="p-4 border-b border-slate-800/50">
-                <h2 className="text-base font-semibold text-slate-200 flex items-center gap-2">
-                    <Siren className="text-red-500" size={16} />
-                    异常与动态
-                </h2>
-            </div>
-
-            <Tabs defaultValue="anomalies" className="flex-1 flex flex-col">
+        <SidebarShell
+            glass
+            width="w-[300px]"
+            side="right"
+header={
+                <div className="p-4">
+                    <h2 className="text-base font-semibold text-slate-200 flex items-center gap-2">
+                        <Siren className="text-red-500" size={16} />
+                        异常与动态
+                    </h2>
+                </div>
+            }
+        >
+            <Tabs defaultValue="anomalies" className="flex-1 flex flex-col h-full">
                 <div className="px-4 pt-3 pb-1">
                     <TabsList className="w-full grid grid-cols-2 bg-slate-900/50">
                         <TabsTrigger value="anomalies" className="text-xs">
@@ -50,9 +56,8 @@ export const AnomalySidebar = ({ anomalies }: AnomalySidebarProps) => {
                 <TabsContent value="history" className="flex-1 flex flex-col mt-0">
                     <ScrollArea className="flex-1 p-4">
                         <div className="space-y-6 relative">
-                            {/* Timeline Line */}
                             <div className="absolute left-1.5 top-2 bottom-0 w-px bg-slate-800" />
-                            
+
                             {[1, 2, 3, 4, 5].map((i) => (
                                 <div key={i} className="relative pl-6">
                                     <div className="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-cyan-900 border border-cyan-500/50 box-content z-10" />
@@ -72,6 +77,6 @@ export const AnomalySidebar = ({ anomalies }: AnomalySidebarProps) => {
                     </ScrollArea>
                 </TabsContent>
             </Tabs>
-        </div>
+        </SidebarShell>
     );
 };

@@ -4,8 +4,8 @@ import { Input } from '../../ui/input';
 import { ScrollArea } from '../../ui/scroll-area';
 import { cn } from '../../ui/utils';
 import { StationItem, StationFloor } from '../../pages/StationArchivePage';
+import { SidebarShell } from '../../molecules/SidebarShell';
 
-// Define types locally if needed or export from page
 type StationLayer = 'video' | 'equipment' | 'duty';
 
 interface SidebarLeftProps {
@@ -23,23 +23,32 @@ const layersConfig = [
 ];
 
 export const StationSidebarLeft = ({ activeLayers, onToggleLayer, onSelectJump, currentFloor, mapItems }: SidebarLeftProps) => {
-  // Filter map items for current floor
   const floorItems = mapItems.filter(item => item.floor === currentFloor);
 
   return (
-    <aside className="w-64 bg-[#081E3F]/80 border-r border-slate-700/50 flex flex-col backdrop-blur-md">
-      {/* Search */}
-      <div className="p-4 border-b border-slate-700/50">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
-          <Input 
-            placeholder="搜点位/设备/人员" 
-            className="pl-9 bg-slate-900/50 border-slate-700 text-slate-200 placeholder:text-slate-500 focus:ring-cyan-500/50 h-9 text-sm"
-          />
+    <SidebarShell
+      glass
+      as="aside"
+      width="w-64"
+header={
+        <div className="p-4">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+            <Input
+              placeholder="搜点位/设备/人员"
+              className="pl-9 bg-slate-900/50 border-slate-700 text-slate-200 placeholder:text-slate-500 focus:ring-cyan-500/50 h-9 text-sm"
+            />
+          </div>
         </div>
-      </div>
-
-      <ScrollArea className="flex-1">
+      }
+      footer={
+        <div className="p-3 text-[10px] text-slate-500 text-center">
+          数据同步时间: {new Date().toLocaleTimeString()}
+        </div>
+      }
+      contentClassName="p-0"
+    >
+      <ScrollArea className="h-full">
         {/* Layer Control */}
         <div className="p-4 space-y-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
@@ -47,13 +56,13 @@ export const StationSidebarLeft = ({ activeLayers, onToggleLayer, onSelectJump, 
           </div>
           <div className="space-y-1">
             {layersConfig.map((layer) => (
-              <div 
+              <div
                 key={layer.id}
                 onClick={() => onToggleLayer(layer.id as StationLayer)}
                 className={cn(
                   "flex items-center justify-between p-2 rounded-md cursor-pointer transition-all border border-transparent",
-                  activeLayers.includes(layer.id as StationLayer) 
-                    ? "bg-cyan-950/30 border-cyan-500/30 shadow-[inset_0_0_10px_rgba(6,182,212,0.1)]" 
+                  activeLayers.includes(layer.id as StationLayer)
+                    ? "bg-cyan-950/30 border-cyan-500/30 shadow-[inset_0_0_10px_rgba(6,182,212,0.1)]"
                     : "hover:bg-slate-800/50 hover:border-slate-700/50"
                 )}
               >
@@ -81,7 +90,7 @@ export const StationSidebarLeft = ({ activeLayers, onToggleLayer, onSelectJump, 
 
         {/* Quick Links */}
         <div className="p-4 pt-0 space-y-3">
-           <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-4 border-t border-slate-700/50 pt-4">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 mt-4 border-t border-slate-700/50 pt-4">
             <Map size={14} /> 快速跳转
           </div>
           <div className="space-y-4">
@@ -98,7 +107,7 @@ export const StationSidebarLeft = ({ activeLayers, onToggleLayer, onSelectJump, 
                       <span className="ml-auto text-[10px] text-slate-600">{items.length}</span>
                     </div>
                     {items.map(item => (
-                      <button 
+                      <button
                         key={item.id}
                         className="flex items-center gap-2 text-sm text-slate-400 hover:text-cyan-400 hover:bg-slate-800/50 p-2 rounded-md transition-colors text-left w-full"
                         onClick={() => onSelectJump(item)}
@@ -120,24 +129,19 @@ export const StationSidebarLeft = ({ activeLayers, onToggleLayer, onSelectJump, 
           </div>
         </div>
       </ScrollArea>
-      
-      {/* Footer Info */}
-      <div className="p-3 border-t border-slate-700/50 text-[10px] text-slate-500 text-center">
-        数据同步时间: {new Date().toLocaleTimeString()}
-      </div>
-    </aside>
+    </SidebarShell>
   );
 };
 
 const CheckIcon = ({ size, strokeWidth, className }: any) => (
-  <svg 
-    width={size} 
-    height={size} 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth={strokeWidth} 
-    strokeLinecap="round" 
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={strokeWidth}
+    strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
   >

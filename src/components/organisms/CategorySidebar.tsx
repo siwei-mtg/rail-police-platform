@@ -1,6 +1,7 @@
 import React from 'react';
 import { cn } from '../ui/utils';
 import { LayoutGrid, Database, CalendarClock, Settings } from 'lucide-react';
+import { SidebarShell } from '../molecules/SidebarShell';
 
 interface CategorySidebarProps {
   activeCategory: string;
@@ -16,11 +17,11 @@ export const CategorySidebar = ({ activeCategory, onSelect }: CategorySidebarPro
   ];
 
   return (
-    <div className="w-64 h-full border-r border-slate-800 bg-[#020617]/50 flex flex-col pt-6 pb-4 px-4 shrink-0">
+    <SidebarShell glass width="w-64" contentClassName="pt-6 pb-4 px-4">
       <div className="mb-6 px-2">
         <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">模块分类</h3>
       </div>
-      
+
       <div className="flex flex-col gap-1">
         {categories.map((category) => (
           <button
@@ -43,6 +44,6 @@ export const CategorySidebar = ({ activeCategory, onSelect }: CategorySidebarPro
           </button>
         ))}
       </div>
-    </div>
+    </SidebarShell>
   );
 };

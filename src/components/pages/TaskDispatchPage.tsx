@@ -176,12 +176,14 @@ export const TaskDispatchPage = () => {
         <div className="flex flex-1 overflow-hidden relative">
           
           {/* Left: Monitor */}
-          <TaskMonitorPanel 
-             tasks={tasks} 
-             selectedTaskId={selectedTaskId} 
-             onTaskSelect={handleTaskSelect} 
-             onCreateTask={() => setIsCreateDrawerOpen(true)}
-          />
+          <div className="absolute left-0 top-0 h-full z-10 ml-4 my-4">
+            <TaskMonitorPanel
+               tasks={tasks}
+               selectedTaskId={selectedTaskId}
+               onTaskSelect={handleTaskSelect}
+               onCreateTask={() => setIsCreateDrawerOpen(true)}
+            />
+          </div>
           
           {/* Center: Map */}
           <div className="flex-1 relative z-0 bg-[#020617]">

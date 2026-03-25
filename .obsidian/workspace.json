@@ -185,6 +185,11 @@
   },
   "active": "147a8264f383ce8d",
   "lastOpenFiles": [
+    "src/components/molecules/TaskCard.tsx",
+    "src/components/atoms/StatusCard.tsx",
+    "src/components/organisms/scheduling/ScheduleRightSidebar.tsx.tmp.24082.1774433526837",
+    "PROJECT_ARCHITECTURE.md.tmp.24082.1774432807678",
+    "src/components/molecules/SidebarShell.tsx",
     "src/types/index.ts",
     "src/types",
     "docs/TacticWindow_ComponentArchitecture.md",

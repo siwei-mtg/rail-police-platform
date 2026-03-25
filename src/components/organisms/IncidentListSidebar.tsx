@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Search, Siren, Clock, MapPin, Filter, ChevronRight, ChevronDown, Calendar, TrainFront } from 'lucide-react';
+import { Search, Siren, MapPin, ChevronRight, ChevronDown, Calendar, TrainFront } from 'lucide-react';
 import { cn } from '../ui/utils';
-import { Button } from '../../ui/button';
+import { SidebarShell } from '../molecules/SidebarShell';
 
 // --- Types & Mock Data ---
 
@@ -29,12 +29,12 @@ const INCIDENTS: Incident[] = [
 // --- Atomic Components ---
 
 const ToggleButton = ({ active, onClick, icon, label }: { active: boolean, onClick: () => void, icon: React.ReactNode, label: string }) => (
-    <button 
+    <button
         onClick={onClick}
         className={cn(
             "flex items-center gap-1.5 px-3 py-1.5 rounded text-sm transition-colors border",
-            active 
-                ? "bg-cyan-950/40 border-cyan-500/50 text-cyan-400" 
+            active
+                ? "bg-cyan-950/40 border-cyan-500/50 text-cyan-400"
                 : "bg-slate-900/50 border-slate-700 text-slate-400 hover:text-slate-300"
         )}
     >
@@ -44,7 +44,7 @@ const ToggleButton = ({ active, onClick, icon, label }: { active: boolean, onCli
 );
 
 const IncidentCard = ({ item, selected, onClick }: { item: Incident, selected: boolean, onClick: () => void }) => (
-    <div 
+    <div
         onClick={onClick}
         className={cn(
             "p-3 ml-6 border-l border-slate-800/50 cursor-pointer hover:bg-slate-800/30 transition-colors group relative",
@@ -79,10 +79,10 @@ interface TreeNodeProps {
 
 const TreeNode = ({ label, count, children, defaultExpanded = false, level = 0 }: TreeNodeProps) => {
     const [expanded, setExpanded] = useState(defaultExpanded);
-    
+
     return (
         <div className="select-none">
-            <div 
+            <div
                 className={cn(
                     "flex items-center gap-2 py-2 px-3 cursor-pointer hover:bg-slate-800/30 transition-colors text-slate-300 text-base",
                     level === 0 ? "font-medium bg-slate-900/20" : "text-sm pl-8"
@@ -109,27 +109,23 @@ const TreeNode = ({ label, count, children, defaultExpanded = false, level = 0 }
 export const IncidentListSidebar = ({ onSelect, selectedId }: { onSelect: (id: string) => void, selectedId: string }) => {
     const [mode, setMode] = useState<CategoryMode>('station');
 
-    // Grouping Logic
     const groupedData = React.useMemo(() => {
         const groups: Record<string, any> = {};
 
         if (mode === 'station') {
-            // Group by Line -> Station
             INCIDENTS.forEach(incident => {
                 if (!groups[incident.line]) groups[incident.line] = {};
                 if (!groups[incident.line][incident.station]) groups[incident.line][incident.station] = [];
                 groups[incident.line][incident.station].push(incident);
             });
         } else {
-            // Group by Year -> Month -> Day (Simplified for demo to Month -> Date)
             INCIDENTS.forEach(incident => {
                 const date = new Date(incident.date);
                 const year = date.getFullYear() + '年';
                 const month = (date.getMonth() + 1) + '月';
-                
+
                 if (!groups[year]) groups[year] = {};
                 if (!groups[year][month]) groups[year][month] = {};
-                // Using date string as key for day level
                 if (!groups[year][month][incident.date]) groups[year][month][incident.date] = [];
                 groups[year][month][incident.date].push(incident);
             });
@@ -138,55 +134,55 @@ export const IncidentListSidebar = ({ onSelect, selectedId }: { onSelect: (id: s
     }, [mode]);
 
     return (
-        <div className="w-[300px] h-full flex flex-col bg-[#0f172a]/95 border-r border-slate-800 flex-shrink-0 z-20">
-            
-            {/* Header & Search */}
-            <div className="p-4 border-b border-slate-800 space-y-3 shrink-0">
-                <h2 className="text-xl font-semibold text-slate-100 flex items-center gap-2">
-                  <Siren className="text-red-500" size={24} />
-                  警情列表
-                </h2>
-                
-                {/* Mode Toggles */}
-                <div className="flex gap-2">
-                    <ToggleButton 
-                        active={mode === 'station'} 
-                        onClick={() => setMode('station')} 
-                        icon={<TrainFront size={16} />} 
-                        label="按站点" 
-                    />
-                    <ToggleButton 
-                        active={mode === 'date'} 
-                        onClick={() => setMode('date')} 
-                        icon={<Calendar size={16} />} 
-                        label="按日期" 
-                    />
-                </div>
+        <SidebarShell
+            glass
+            width="w-[300px]"
+className="z-20"
+            header={
+                <div className="p-4 space-y-3">
+                    <h2 className="text-xl font-semibold text-slate-100 flex items-center gap-2">
+                        <Siren className="text-red-500" size={24} />
+                        警情列表
+                    </h2>
 
-                <div className="relative">
-                   <Search className="absolute left-3 top-2.5 text-slate-500" size={16} />
-                   <input 
-                     type="text" 
-                     placeholder="搜索警情..." 
-                     className="w-full h-10 pl-10 pr-4 bg-slate-900/50 border border-slate-700 rounded text-sm text-slate-200 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none placeholder:text-slate-600"
-                   />
-                </div>
-            </div>
+                    <div className="flex gap-2">
+                        <ToggleButton
+                            active={mode === 'station'}
+                            onClick={() => setMode('station')}
+                            icon={<TrainFront size={16} />}
+                            label="按站点"
+                        />
+                        <ToggleButton
+                            active={mode === 'date'}
+                            onClick={() => setMode('date')}
+                            icon={<Calendar size={16} />}
+                            label="按日期"
+                        />
+                    </div>
 
-            {/* Tree List */}
-            <div className="flex-1 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-800 py-2">
+                    <div className="relative">
+                        <Search className="absolute left-3 top-2.5 text-slate-500" size={16} />
+                        <input
+                            type="text"
+                            placeholder="搜索警情..."
+                            className="w-full h-10 pl-10 pr-4 bg-slate-900/50 border border-slate-700 rounded text-sm text-slate-200 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none placeholder:text-slate-600"
+                        />
+                    </div>
+                </div>
+            }
+        >
+            <div className="py-2">
                 {mode === 'station' ? (
-                    // Station View: Line -> Station -> Incidents
                     Object.entries(groupedData).map(([line, stations]: [string, any]) => (
                         <TreeNode key={line} label={line} count={Object.values(stations).flat().length as number} defaultExpanded>
                             {Object.entries(stations).map(([station, incidents]: [string, any]) => (
                                 <TreeNode key={station} label={station} count={incidents.length} level={1}>
                                     {incidents.map((incident: Incident) => (
-                                        <IncidentCard 
-                                            key={incident.id} 
-                                            item={incident} 
-                                            selected={selectedId === incident.id} 
-                                            onClick={() => onSelect(incident.id)} 
+                                        <IncidentCard
+                                            key={incident.id}
+                                            item={incident}
+                                            selected={selectedId === incident.id}
+                                            onClick={() => onSelect(incident.id)}
                                         />
                                     ))}
                                 </TreeNode>
@@ -194,7 +190,6 @@ export const IncidentListSidebar = ({ onSelect, selectedId }: { onSelect: (id: s
                         </TreeNode>
                     ))
                 ) : (
-                    // Date View: Year -> Month -> Day -> Incidents
                     Object.entries(groupedData).map(([year, months]: [string, any]) => (
                         <TreeNode key={year} label={year} defaultExpanded>
                             {Object.entries(months).map(([month, days]: [string, any]) => (
@@ -202,11 +197,11 @@ export const IncidentListSidebar = ({ onSelect, selectedId }: { onSelect: (id: s
                                      {Object.entries(days).map(([date, incidents]: [string, any]) => (
                                         <TreeNode key={date} label={date} level={2} count={incidents.length}>
                                             {incidents.map((incident: Incident) => (
-                                                <IncidentCard 
-                                                    key={incident.id} 
-                                                    item={incident} 
-                                                    selected={selectedId === incident.id} 
-                                                    onClick={() => onSelect(incident.id)} 
+                                                <IncidentCard
+                                                    key={incident.id}
+                                                    item={incident}
+                                                    selected={selectedId === incident.id}
+                                                    onClick={() => onSelect(incident.id)}
                                                 />
                                             ))}
                                         </TreeNode>
@@ -217,6 +212,6 @@ export const IncidentListSidebar = ({ onSelect, selectedId }: { onSelect: (id: s
                     ))
                 )}
             </div>
-        </div>
+        </SidebarShell>
     );
 };

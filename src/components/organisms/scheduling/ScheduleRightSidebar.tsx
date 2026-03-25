@@ -30,7 +30,7 @@ import {
     Check
 } from 'lucide-react';
 import { cn } from '../../ui/utils';
-import { GlassPanel } from '../../atoms/GlassPanel';
+import { SidebarShell } from '../../molecules/SidebarShell';
 import { ScheduleRow, ScheduleSlot, ShiftItem } from './data';
 
 // --- Atoms ---
@@ -829,8 +829,7 @@ export const ScheduleRightSidebar = ({
                 isOpen ? "w-80 mr-4 my-4 opacity-100" : "w-0 mr-0 my-0 opacity-0 pointer-events-none"
             )}
         >
-            <div className="w-80 h-full flex flex-col">
-                <GlassPanel className="flex-1 flex flex-col overflow-hidden">
+            <SidebarShell glass className="flex-1">
                     {selection ? (
                         selection.type === 'new-shift' ? (
                             <ShiftCreator 
@@ -867,8 +866,7 @@ export const ScheduleRightSidebar = ({
                             />
                         ) : null
                     ) : null}
-                </GlassPanel>
-            </div>
+            </SidebarShell>
         </div>
     );
 };

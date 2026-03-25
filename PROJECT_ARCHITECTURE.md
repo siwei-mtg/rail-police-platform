@@ -119,6 +119,7 @@ graph TD
 ### 5.2 Molecules 层级
 | 组件名称 | 复用次数 | 依赖项 |
 | :--- | :--- | :--- |
+| `SidebarShell` | 11 | - |
 | `AnomalyListItem` | 10 | - |
 | `PoliceUnitCard` | 9 | PoliceStatusBadge (atoms) |
 | `SurveillanceFeedItem` | 7 | - |
@@ -200,7 +201,7 @@ graph TD
 | `TrafficMapGL` | 3 | HeatmapLayer (atoms), MetroLineLayer (atoms), MetroStationMarker (atoms), StaticMapBackground (atoms), InteractiveMapBoard (molecules), MapControls (molecules), MapLegend (molecules), MetroInfoPanel (molecules), MetroMapLayer (molecules), data (organisms) |
 | `AccidentDetailDialog` | 2 | InfoRow (molecules), TrafficMapGL (organisms) |
 | `PoliceResourceOrgChart` | 2 | - |
-| `SharedOrgSidebar` | 2 | data (organisms) |
+| `SharedOrgSidebar` | 2 | SidebarShell (molecules), data (organisms) |
 | `SmartSearchModal` | 2 | - |
 | `AllCamerasModal` | 1 | ResourceTreeNode (molecules), VideoFeedCard (molecules), data (organisms) |
 | `AnomalyDetailPanel` | 1 | LoadingSpinner (atoms), AgentComputingLoader (molecules), AnomalyListItem (molecules), FUICollapsibleSection (molecules), IntelligenceGraph (organisms) |
@@ -209,21 +210,20 @@ graph TD
 | `CaseDossier` | 1 | - |
 | `CommandDispatchModal` | 1 | AnomalyListItem (molecules), PoliceUnitCard (molecules) |
 | `CreateTaskForm` | 1 | TaskMonitorPanel (organisms), data (organisms) |
-| `DashboardHeader` | 2 | DateTimeWeather (atoms), FUIHeader (organisms), NavButton (atoms) |
+| `DashboardHeader` | 3 | DateTimeWeather (atoms), FUIHeader (organisms), NavButton (atoms) |
 | `DataCollectionModal` | 1 | DataCollectionProgress (molecules) |
 | `DisposalAppWindow` | 1 | MobileDeviceFrame (molecules), DisposalTaskDetail (organisms) |
 | `DisposalTaskDetail` | 1 | InfoRow (molecules) |
 | `DomainDistributionMap` | 1 | VoronoiMap (molecules) |
 | `EventSurveillancePanel` | 1 | SmartSearchButton (atoms), AgentComputingLoader (molecules), SurveillanceFeedItem (molecules) |
 | `FUIHeader` | 1 | HeaderDecorations (atoms), HeaderTitle (molecules) |
-| `IncidentListSidebar` | 1 | - |
+| `IncidentListSidebar` | 1 | SidebarShell (molecules) |
 | `IncidentRelationGraph` | 1 | KnowledgeGraph (organisms) |
 | `IncidentWikiDetail` | 1 | SectionHeader (atoms) |
 | `IntelligenceGraph` | 1 | KnowledgeGraph (organisms) |
 | `ObjectProfilePanel` | 1 | FUICollapsibleSection (molecules), ObjectProfileHeader (molecules), PersonnelList (molecules) |
 | `PoliceUnitsPanel` | 1 | AgentComputingLoader (molecules), PoliceUnitCard (molecules) |
 | `RightDetailPanel` | 1 | DeploymentGantt (molecules), SchemeCard (molecules), CaseDossier (organisms), data (organisms) |
-| `StoreHeader` | 1 | - |
 | `SurveillanceWall` | 1 | SurveillanceFeedItem (molecules) |
 | `TaskDetailDrawer` | 1 | PoliceResourceOrgChart (organisms), TaskMonitorPanel (organisms) |
 | `TechKpiCard` | 1 | TrendIndicator (atoms) |
@@ -237,25 +237,25 @@ graph TD
 | `PatrolMap` | 1 | PatrolPoint (atoms), MapConstructionState (molecules) |
 | `PatrolRouteDetail` | 1 | PatrolPlanCard (molecules) |
 | `PatrolRouteForm` | 1 | PatrolPlanCard (molecules) |
-| `PatrolSidebar` | 1 | PatrolPlanCard (molecules) |
+| `PatrolSidebar` | 1 | SidebarShell (molecules), PatrolPlanCard (molecules) |
 | `PersonnelDetailPanel` | 1 | InfoRow (molecules) |
 | `PersonnelEntryForm` | 1 | - |
 | `PersonnelMainContent` | 1 | - |
 | `AutoScheduleModal` | 1 | data (organisms) |
 | `ScheduleBoard` | 1 | GlassPanel (atoms), data (organisms) |
 | `ScheduleHeader` | 1 | StationSelector (molecules) |
-| `ScheduleLeftSidebar` | 1 | GlassPanel (atoms), data (organisms) |
-| `ScheduleRightSidebar` | 1 | GlassPanel (atoms), data (organisms) |
+| `ScheduleLeftSidebar` | 1 | SidebarShell (molecules), data (organisms) |
+| `ScheduleRightSidebar` | 1 | SidebarShell (molecules), data (organisms) |
 | `StationMapViewer` | 1 | StationProfilePage (pages) |
-| `StationSidebarLeft` | 1 | StationProfilePage (pages) |
-| `StationSidebarRight` | 1 | - |
+| `StationSidebarLeft` | 1 | SidebarShell (molecules), StationProfilePage (pages) |
+| `StationSidebarRight` | 1 | SidebarShell (molecules) |
 | `ApplicationLayer` | 1 | ConnectionLine (atoms), SystemNode (molecules), data (organisms) |
 | `NetworkLayer` | 1 | NetworkRegion (molecules), data (organisms) |
 | `SystemMapCanvas` | 1 | ApplicationLayer (organisms), NetworkLayer (organisms) |
 | `CameraDetailPanel` | 1 | - |
-| `CameraSidebar` | 1 | ResourceTreeNode (molecules) |
+| `CameraSidebar` | 1 | SidebarShell (molecules), ResourceTreeNode (molecules) |
 | `VideoGrid` | 1 | VideoFeedCard (molecules) |
-| `CategorySidebar` | 0 | - |
+| `CategorySidebar` | 0 | SidebarShell (molecules) |
 | `GothamScenario` | 0 | - |
 | `SchemeEvaluationSection` | 0 | SchemeCard (molecules) |
 | `ShiftEditModal` | 0 | - |
@@ -263,9 +263,9 @@ graph TD
 | `TrafficMapBackground` | 0 | MapControls (molecules), MapLegend (molecules) |
 | `TrafficMapWidget` | 0 | MapControls (molecules), MapLegend (molecules), TechCard (molecules) |
 | `TrajectoryTimelinePanel` | 0 | - |
-| `AnomalySidebar` | 0 | AnomalyCard (molecules) |
+| `AnomalySidebar` | 0 | SidebarShell (molecules), AnomalyCard (molecules) |
 | `PatrolDetailDrawer` | 0 | PatrolPlanCard (molecules) |
-| `OrgSidebar` | 0 | - |
+| `OrgSidebar` | 0 | SidebarShell (molecules) |
 
 ### 5.4 Templates 层级
 | 组件名称 | 复用次数 | 依赖项 |
@@ -279,7 +279,7 @@ graph TD
 | :--- | :--- | :--- |
 | `StationProfilePage` | 3 | StationSelector (molecules), StationMapViewer (organisms), StationSidebarLeft (organisms), StationSidebarRight (organisms) |
 | `StrategicWindow` | 1 | AmbientGlow (atoms), TechBarChart (molecules), TechCard (molecules), TechPictorialBar (molecules), TechRankList (molecules), TechRoseChart (molecules), TimePeriodSelector (molecules), AccidentDetailDialog (organisms), AllCamerasModal (organisms), LeafletMetroMap (organisms), SmartSearchModal (organisms), SurveillanceWall (organisms), TechKpiCard (organisms), TrafficMapGL (organisms) |
-| `AgentStore` | 1 | AssistantCard (molecules), StoreHeader (organisms) |
+| `AgentStore` | 1 | AssistantCard (molecules), DashboardHeader (organisms) |
 | `AttendancePage` | 1 | AttendanceOrgSidebar (molecules), AttendanceStatsBar (molecules), AttendanceFeed (organisms), AttendanceList (organisms) |
 | `DataAssetsPage` | 1 | DataMetricCard (molecules), PageHeader (molecules), SectionDivider (molecules), AssetListPanel (organisms), DomainDistributionMap (organisms) |
 | `CasesProfilePage` | 1 | AgentInteractionPanel (organisms), IncidentListSidebar (organisms), IncidentRelationGraph (organisms), IncidentWikiDetail (organisms) |

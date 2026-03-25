@@ -4,6 +4,7 @@ import { Button } from '../../ui/button';
 import { Input } from '../../ui/input';
 import { ScrollArea } from '../../ui/scroll-area';
 import { cn } from '../../ui/utils';
+import { SidebarShell } from '../../molecules/SidebarShell';
 
 // Mock Data for Tree
 type OrgNode = {
@@ -21,18 +22,8 @@ const MOCK_ORG_TREE: OrgNode[] = [
     type: 'dept',
     count: 145,
     children: [
-        {
-            id: '1-1',
-            name: '指挥中心',
-            type: 'unit',
-            count: 12
-        },
-        {
-            id: '1-2',
-            name: '政治处',
-            type: 'unit',
-            count: 8
-        },
+        { id: '1-1', name: '指挥中心', type: 'unit', count: 12 },
+        { id: '1-2', name: '政治处', type: 'unit', count: 8 },
         {
             id: '1-3',
             name: '治安大队',
@@ -44,12 +35,7 @@ const MOCK_ORG_TREE: OrgNode[] = [
                 { id: '1-3-3', name: '巡逻中队', type: 'unit', count: 15 },
             ]
         },
-        {
-            id: '1-4',
-            name: '刑侦大队',
-            type: 'unit',
-            count: 20
-        },
+        { id: '1-4', name: '刑侦大队', type: 'unit', count: 20 },
         {
             id: '1-5',
             name: '派出所',
@@ -79,30 +65,27 @@ const TreeNode = ({ node, level = 0, onSelect, selectedId }: { node: OrgNode, le
 
     return (
         <div>
-            <div 
+            <div
                 className={cn(
                     "flex items-center gap-2 px-3 py-2 cursor-pointer transition-colors text-sm hover:bg-slate-800/50 rounded-md mb-0.5",
                     isSelected ? "bg-cyan-950/30 text-cyan-400" : "text-slate-400"
                 )}
                 style={{ paddingLeft: `${level * 12 + 12}px` }}
-                onClick={() => {
-                   onSelect(node.id);
-                //    if (hasChildren) setIsOpen(!isOpen); 
-                }}
+                onClick={() => { onSelect(node.id); }}
             >
                 {hasChildren ? (
-                    <div 
+                    <div
                         onClick={(e) => { e.stopPropagation(); setIsOpen(!isOpen); }}
                         className="p-0.5 hover:bg-slate-700 rounded cursor-pointer"
                     >
                         {isOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
                     </div>
                 ) : (
-                    <div className="w-[18px]" /> // Spacer
+                    <div className="w-[18px]" />
                 )}
-                
+
                 {node.type === 'dept' ? <Building2 size={16} className="shrink-0" /> : <Users size={16} className="shrink-0" />}
-                
+
                 <span className="truncate flex-1">{node.name}</span>
                 {node.count !== undefined && (
                     <span className="text-xs text-slate-600 font-mono bg-slate-900 px-1.5 py-0.5 rounded">{node.count}</span>
@@ -129,52 +112,55 @@ export const OrgSidebar = ({ onSelectDept, onAddPersonnel, onBatchImport, classN
   };
 
   return (
-    <div className={cn("flex flex-col h-full bg-[#020617] border-r border-slate-800", className)}>
-        {/* Action Buttons Area */}
-        <div className="p-4 pb-2 grid grid-cols-2 gap-3">
-             <Button 
-                onClick={onAddPersonnel}
-                className="bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-900/20 text-xs h-9"
-             >
-                 <UserPlus size={14} className="mr-2" />
-                 人员录入
-             </Button>
-             <Button 
-                onClick={onBatchImport}
-                variant="outline"
-                className="border-slate-700 hover:bg-slate-800 text-slate-300 text-xs h-9"
-             >
-                 <Upload size={14} className="mr-2" />
-                 批量导入
-             </Button>
+    <SidebarShell
+      glass
+      width="w-64"
+      className={className}
+      header={
+        <>
+          <div className="p-4 pb-2 grid grid-cols-2 gap-3">
+            <Button
+              onClick={onAddPersonnel}
+              className="bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-900/20 text-xs h-9"
+            >
+              <UserPlus size={14} className="mr-2" />
+              人员录入
+            </Button>
+            <Button
+              onClick={onBatchImport}
+              variant="outline"
+              className="border-slate-700 hover:bg-slate-800 text-slate-300 text-xs h-9"
+            >
+              <Upload size={14} className="mr-2" />
+              批量导入
+            </Button>
+          </div>
+          <div className="px-4 py-3 space-y-4 border-b border-slate-800/50">
+            <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+              <Building2 size={14} />
+              组织架构
+            </h2>
+            <div className="relative">
+              <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
+              <Input
+                placeholder="搜索部门..."
+                className="h-9 pl-8 bg-slate-900/50 border-slate-800 focus:border-cyan-500/50 text-xs"
+              />
+            </div>
+          </div>
+        </>
+      }
+      footer={
+        <div className="p-3 text-xs text-center text-slate-600">
+          共 12 个部门，145 名警员
         </div>
-
-      {/* Search Header */}
-      <div className="px-4 py-3 space-y-4 border-b border-slate-800/50">
-        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-            <Building2 size={14} />
-            组织架构
-        </h2>
-        <div className="relative">
-             <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
-             <Input 
-                 placeholder="搜索部门..." 
-                 className="h-9 pl-8 bg-slate-900/50 border-slate-800 focus:border-cyan-500/50 text-xs" 
-             />
-        </div>
-      </div>
-
-      {/* Tree */}
-      <ScrollArea className="flex-1 p-2">
+      }
+    >
+      <ScrollArea className="h-full p-2">
         {MOCK_ORG_TREE.map(node => (
             <TreeNode key={node.id} node={node} onSelect={handleSelect} selectedId={selectedId} />
         ))}
       </ScrollArea>
-      
-      {/* Footer Stat */}
-      <div className="p-3 text-xs text-center text-slate-600 border-t border-slate-800/50 bg-slate-900/20">
-         共 12 个部门，145 名警员
-      </div>
-    </div>
+    </SidebarShell>
   );
 };

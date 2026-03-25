@@ -1,10 +1,11 @@
 import React, { useState, useMemo } from 'react';
-import { Search, Plus, Filter, SortAsc, ChevronDown, ChevronRight, Building2, Clock } from 'lucide-react';
+import { Search, Plus, Filter, SortAsc, ChevronDown, ChevronRight, Building2 } from 'lucide-react';
 import { Input } from '../../ui/input';
 import { Button } from '../../ui/button';
 import { ScrollArea } from '../../ui/scroll-area';
 import { PatrolPlanCard, PatrolPlanProps } from '../../molecules/patrol/PatrolPlanCard';
 import { cn } from '../../ui/utils';
+import { SidebarShell } from '../../molecules/SidebarShell';
 
 interface PatrolSidebarProps {
     plans: PatrolPlanProps[];
@@ -17,8 +18,8 @@ export const PatrolSidebar = ({ plans, selectedId, onSelect, onAddRoute }: Patro
     const [searchTerm, setSearchTerm] = useState('');
     const [expandedStations, setExpandedStations] = useState<Set<string>>(new Set(['钱清', '中国轻纺城', '绍兴北站', '奥体中心']));
 
-    const filteredPlans = plans.filter(p => 
-        p.name.includes(searchTerm) || 
+    const filteredPlans = plans.filter(p =>
+        p.name.includes(searchTerm) ||
         p.teamName.includes(searchTerm) ||
         (p.stationName || '').includes(searchTerm)
     );
@@ -33,17 +34,16 @@ export const PatrolSidebar = ({ plans, selectedId, onSelect, onAddRoute }: Patro
         setExpandedStations(newSet);
     };
 
-    // Grouping Logic: Station -> Shift -> Plans
     const groupedPlans = useMemo(() => {
         const groups: Record<string, Record<string, PatrolPlanProps[]>> = {};
 
         filteredPlans.forEach(plan => {
             const station = plan.stationName || '其他区域';
             const shift = plan.shift || 'other';
-            
+
             if (!groups[station]) groups[station] = {};
             if (!groups[station][shift]) groups[station][shift] = [];
-            
+
             groups[station][shift].push(plan);
         });
         return groups;
@@ -56,52 +56,54 @@ export const PatrolSidebar = ({ plans, selectedId, onSelect, onAddRoute }: Patro
         'night': '夜班 (23:00 - 07:00)',
         'other': '临时勤务'
     };
-    
+
     const shiftOrder = ['morning', 'afternoon', 'evening', 'night', 'other'];
 
     return (
-        <div className="flex flex-col h-full bg-[#020617] border-r border-slate-800 w-[320px] shrink-0">
-            {/* Header */}
-            <div className="p-4 border-b border-slate-800/50">
-                <div className="flex items-center justify-between mb-4">
-                    <h2 className="text-base font-semibold text-slate-200">巡逻计划</h2>
-                    <Button 
-                        size="sm" 
-                        onClick={onAddRoute}
-                        className="h-8 bg-cyan-600 hover:bg-cyan-500 text-white gap-1.5 text-xs font-medium"
-                    >
-                        <Plus size={14} />
-                        新增路线
-                    </Button>
-                </div>
-                <div className="relative">
-                    <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" size={14} />
-                    <Input 
-                        placeholder="搜索站点、路线或小组..." 
-                        className="pl-9 h-9 bg-slate-900/50 border-slate-700 text-sm focus:border-cyan-500/50"
-                        value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                </div>
-            </div>
-
-            {/* Filter Bar */}
-            <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800/30 bg-slate-900/20">
-                <div className="text-xs text-slate-500">
-                    共 <span className="text-cyan-400 font-mono">{filteredPlans.length}</span> 个任务
-                </div>
-                <div className="flex gap-1">
-                    <Button variant="ghost" size="icon" className="h-6 w-6 text-slate-500 hover:text-slate-300">
-                        <Filter size={12} />
-                    </Button>
-                    <Button variant="ghost" size="icon" className="h-6 w-6 text-slate-500 hover:text-slate-300">
-                        <SortAsc size={12} />
-                    </Button>
-                </div>
-            </div>
-
-            {/* Grouped List */}
-            <ScrollArea className="flex-1">
+        <SidebarShell
+            glass
+            width="w-[320px]"
+            header={
+                <>
+                    <div className="p-4">
+                        <div className="flex items-center justify-between mb-4">
+                            <h2 className="text-base font-semibold text-slate-200">巡逻计划</h2>
+                            <Button
+                                size="sm"
+                                onClick={onAddRoute}
+                                className="h-8 bg-cyan-600 hover:bg-cyan-500 text-white gap-1.5 text-xs font-medium"
+                            >
+                                <Plus size={14} />
+                                新增路线
+                            </Button>
+                        </div>
+                        <div className="relative">
+                            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" size={14} />
+                            <Input
+                                placeholder="搜索站点、路线或小组..."
+                                className="pl-9 h-9 bg-slate-900/50 border-slate-700 text-sm focus:border-cyan-500/50"
+                                value={searchTerm}
+                                onChange={(e) => setSearchTerm(e.target.value)}
+                            />
+                        </div>
+                    </div>
+                    <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800/30 bg-slate-900/20">
+                        <div className="text-xs text-slate-500">
+                            共 <span className="text-cyan-400 font-mono">{filteredPlans.length}</span> 个任务
+                        </div>
+                        <div className="flex gap-1">
+                            <Button variant="ghost" size="icon" className="h-6 w-6 text-slate-500 hover:text-slate-300">
+                                <Filter size={12} />
+                            </Button>
+                            <Button variant="ghost" size="icon" className="h-6 w-6 text-slate-500 hover:text-slate-300">
+                                <SortAsc size={12} />
+                            </Button>
+                        </div>
+                    </div>
+                </>
+            }
+        >
+            <ScrollArea className="h-full">
                 <div className="p-3 space-y-3">
                     {filteredPlans.length === 0 && (
                         <div className="text-center py-10 text-slate-500 text-sm">
@@ -111,13 +113,12 @@ export const PatrolSidebar = ({ plans, selectedId, onSelect, onAddRoute }: Patro
 
                     {Object.entries(groupedPlans).map(([station, shifts]) => (
                         <div key={station} className="rounded-lg border border-slate-800/50 bg-slate-900/10 overflow-hidden">
-                            {/* Station Header */}
-                            <div 
+                            <div
                                 className="flex items-center gap-2 p-2.5 bg-slate-900/40 cursor-pointer hover:bg-slate-800/60 transition-colors select-none"
                                 onClick={() => toggleStation(station)}
                             >
-                                {expandedStations.has(station) ? 
-                                    <ChevronDown size={14} className="text-slate-500"/> : 
+                                {expandedStations.has(station) ?
+                                    <ChevronDown size={14} className="text-slate-500"/> :
                                     <ChevronRight size={14} className="text-slate-500"/>
                                 }
                                 <Building2 size={14} className="text-cyan-500/80" />
@@ -127,7 +128,6 @@ export const PatrolSidebar = ({ plans, selectedId, onSelect, onAddRoute }: Patro
                                 </span>
                             </div>
 
-                            {/* Shifts & Plans */}
                             {expandedStations.has(station) && (
                                 <div className="p-2 space-y-3 bg-[#0B1221]/50">
                                     {shiftOrder.filter(shift => shifts[shift]).map(shift => (
@@ -144,9 +144,9 @@ export const PatrolSidebar = ({ plans, selectedId, onSelect, onAddRoute }: Patro
                                             </div>
                                             <div className="flex flex-col gap-2 pl-3 border-l border-slate-800/50 ml-2.5">
                                                 {shifts[shift].map(plan => (
-                                                    <PatrolPlanCard 
-                                                        key={plan.id} 
-                                                        {...plan} 
+                                                    <PatrolPlanCard
+                                                        key={plan.id}
+                                                        {...plan}
                                                         isSelected={selectedId === plan.id}
                                                         onClick={() => onSelect(plan.id)}
                                                     />
@@ -160,6 +160,6 @@ export const PatrolSidebar = ({ plans, selectedId, onSelect, onAddRoute }: Patro
                     ))}
                 </div>
             </ScrollArea>
-        </div>
+        </SidebarShell>
     );
 };

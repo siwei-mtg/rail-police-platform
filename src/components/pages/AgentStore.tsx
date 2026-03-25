@@ -1,9 +1,10 @@
 import React from 'react';
-import { StoreHeader } from '../organisms/StoreHeader';
+import { DashboardHeader } from '../organisms/DashboardHeader';
 import { AssistantCard } from '../molecules/AssistantCard';
-import { 
-  BarChart3, 
-  BookOpenCheck, 
+import { TabId } from '../organisms/PortalSidebar';
+import {
+  BarChart3,
+  BookOpenCheck,
   ShieldAlert,
   Microscope,
   CalendarRange,
@@ -11,13 +12,18 @@ import {
   ScanSearch
 } from 'lucide-react';
 
-export const AgentStore = () => {
+interface AgentStoreProps {
+  currentTab: TabId;
+  onTabChange: (tab: TabId) => void;
+}
+
+export const AgentStore = ({ currentTab, onTabChange }: AgentStoreProps) => {
   return (
     <div className="w-full h-full flex flex-col bg-[#020617] relative overflow-hidden">
        {/* Background Ambient */}
        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-900/10 blur-[120px] rounded-full pointer-events-none" />
-       
-       <StoreHeader />
+
+       <DashboardHeader currentTab={currentTab} onTabChange={onTabChange} />
 
        <div className="flex-1 flex overflow-hidden w-full max-w-[1600px] mx-auto px-8 pt-8 pb-4">
           

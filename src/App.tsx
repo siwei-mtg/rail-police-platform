@@ -62,7 +62,7 @@ function App() {
           >
 
             {currentTab === 'operational' && <Workbench currentTab={currentTab} onTabChange={setCurrentTab} onNavigate={setCurrentTab} />}
-            {currentTab === 'store' && <AgentStore />}
+            {currentTab === 'store' && <AgentStore currentTab={currentTab} onTabChange={setCurrentTab} />}
           </PortalLayout>
         )}
       </FixedResolutionLayout>

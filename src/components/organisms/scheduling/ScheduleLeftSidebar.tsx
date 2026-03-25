@@ -18,7 +18,7 @@ import {
 import { cn } from '../../ui/utils';
 import { useDrag } from 'react-dnd';
 import { PostTemplate, ShiftItem, ShiftVariant } from './data';
-import { GlassPanel } from '../../atoms/GlassPanel';
+import { SidebarShell } from '../../molecules/SidebarShell';
 
 // --- Atoms ---
 
@@ -287,15 +287,16 @@ export const ScheduleLeftSidebar = ({
 }: ScheduleLeftSidebarProps) => {
 
   return (
-    <>
-      <GlassPanel className="w-72 flex flex-col h-full shrink-0 z-10 ml-4 my-4 overflow-hidden">
-        {/* Header */}
-        <div className="p-4 border-b border-white/5 shrink-0 bg-gradient-to-r from-transparent to-white/5">
+    <SidebarShell
+      glass
+      width="w-72"
+      className="z-10 ml-4 my-4"
+      header={
+        <div className="p-4 bg-gradient-to-r from-transparent to-white/5">
           <div className="flex items-center justify-between">
                <span className="uppercase tracking-widest font-bold text-xs text-indigo-400 drop-shadow-[0_0_5px_rgba(99,102,241,0.5)]">岗位列表</span>
-               
                <div className="flex items-center gap-2">
-                   <button 
+                   <button
                        onClick={onManageShifts}
                        className="flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold text-white bg-indigo-600/80 hover:bg-indigo-500 border border-indigo-500/50 shadow-[0_0_10px_rgba(99,102,241,0.3)] transition-all duration-200 group backdrop-blur-sm"
                    >
@@ -304,25 +305,22 @@ export const ScheduleLeftSidebar = ({
                    </button>
                </div>
           </div>
-          <div className="mt-3 h-px bg-gradient-to-r from-indigo-500/50 to-transparent w-full"></div>
         </div>
-
-        {/* Flat List Content */}
-        <div className="flex-1 overflow-y-auto custom-scrollbar py-3 px-2">
-          {templates.map(template => (
-             <PostTemplateItem 
-               key={template.id} 
-               template={template} 
-               onEditShift={(shift, postName, variantName) => {
-                   if (onEditTemplateShift) {
-                       onEditTemplateShift(shift, postName, variantName);
-                   }
-               }}
-               onAddShift={onAddTemplateShift}
-             />
-          ))}
-        </div>
-      </GlassPanel>
-    </>
+      }
+      contentClassName="custom-scrollbar py-3 px-2"
+    >
+      {templates.map(template => (
+         <PostTemplateItem
+           key={template.id}
+           template={template}
+           onEditShift={(shift, postName, variantName) => {
+               if (onEditTemplateShift) {
+                   onEditTemplateShift(shift, postName, variantName);
+               }
+           }}
+           onAddShift={onAddTemplateShift}
+         />
+      ))}
+    </SidebarShell>
   );
 };
